@@ -8,6 +8,11 @@
 
 android_app {
     name: "LunarisDolby",
+    // Devices with their own Dolby stack ship their own LunarisDolby.
+    enabled: select(soong_config_variable("dolby", "codecs_only"), {
+        "true": false,
+        default: true,
+    }),
 
     srcs: ["src/**/*.kt"],
     resource_dirs: ["res"],
@@ -39,6 +44,10 @@ android_app {
 
 prebuilt_etc {
     name: "preinstalled-packages-platform-dolby.xml",
+    enabled: select(soong_config_variable("dolby", "codecs_only"), {
+        "true": false,
+        default: true,
+    }),
     src: "preinstalled-packages-platform-dolby.xml",
     sub_dir: "sysconfig",
     system_ext_specific: true,
@@ -46,6 +55,10 @@ prebuilt_etc {
 
 prebuilt_etc {
     name: "privapp-permissions-dolby.xml",
+    enabled: select(soong_config_variable("dolby", "codecs_only"), {
+        "true": false,
+        default: true,
+    }),
     src: "privapp-permissions-dolby.xml",
     sub_dir: "sysconfig",
     system_ext_specific: true,

@@ -1,0 +1,3 @@
+# The Dolby decoders (libdeccfg) look up the device's DMS for their
+# configuration. hal_dms and hal_dms_hwservice come from the device policy.
+hal_client_domain(mediacodec, hal_dms)

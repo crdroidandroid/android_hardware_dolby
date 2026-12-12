@@ -17,6 +17,10 @@ soong_namespace {
 
 cc_prebuilt_library_shared {
 	name: "libdapparamstorage",
+	enabled: select(soong_config_variable("dolby", "codecs_only"), {
+		"true": false,
+		default: true,
+	}),
 	owner: "xiaomi",
 	strip: {
 		none: true,
@@ -38,6 +42,10 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
 	name: "libdlbpreg",
+	enabled: select(soong_config_variable("dolby", "codecs_only"), {
+		"true": false,
+		default: true,
+	}),
 	owner: "xiaomi",
 	strip: {
 		none: true,
@@ -59,6 +67,10 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
 	name: "vendor.dolby.hardware.dms@2.0",
+	enabled: select(soong_config_variable("dolby", "codecs_only"), {
+		"true": false,
+		default: true,
+	}),
 	owner: "xiaomi",
 	strip: {
 		none: true,
@@ -80,6 +92,10 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
 	name: "libdlbdsservice",
+	enabled: select(soong_config_variable("dolby", "codecs_only"), {
+		"true": false,
+		default: true,
+	}),
 	owner: "xiaomi",
 	strip: {
 		none: true,
@@ -97,6 +113,10 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
 	name: "liboem_specific",
+	enabled: select(soong_config_variable("dolby", "codecs_only"), {
+		"true": false,
+		default: true,
+	}),
 	owner: "xiaomi",
 	strip: {
 		none: true,
@@ -114,6 +134,10 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
 	name: "vendor.dolby.hardware.dms@2.0-impl",
+	enabled: select(soong_config_variable("dolby", "codecs_only"), {
+		"true": false,
+		default: true,
+	}),
 	owner: "xiaomi",
 	strip: {
 		none: true,
@@ -131,6 +155,10 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_binary {
 	name: "vendor.dolby.hardware.dms@2.0-service",
+	enabled: select(soong_config_variable("dolby", "codecs_only"), {
+		"true": false,
+		default: true,
+	}),
 	owner: "xiaomi",
 	target: {
 		android_arm64: {
@@ -156,9 +184,14 @@ cc_prebuilt_library_shared {
 	target: {
 		android_arm64: {
 			srcs: ["proprietary/vendor/lib64/libcodec2_soft_ac4dec.so"],
-			shared_libs: ["libhidlbase", "vendor.dolby.hardware.dms@2.0", "libdeccfg", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl", ],
+			shared_libs: ["libhidlbase", "libdeccfg", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl"] + select(soong_config_variable("dolby", "codecs_only"), {
+				"true": [],
+				default: ["vendor.dolby.hardware.dms@2.0"],
+			}),
 		},
 	},
+	// NEEDED has the DMS libs, which the device provides in codecs-only mode.
+	check_elf_files: false,
 	compile_multilib: "64",
 	prefer: true,
 	soc_specific: true,
@@ -173,9 +206,14 @@ cc_prebuilt_library_shared {
 	target: {
 		android_arm64: {
 			srcs: ["proprietary/vendor/lib64/libcodec2_soft_ddpdec.so"],
-			shared_libs: ["libhidlbase", "vendor.dolby.hardware.dms@2.0", "libdeccfg", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl", ],
+			shared_libs: ["libhidlbase", "libdeccfg", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl"] + select(soong_config_variable("dolby", "codecs_only"), {
+				"true": [],
+				default: ["vendor.dolby.hardware.dms@2.0"],
+			}),
 		},
 	},
+	// NEEDED has the DMS libs, which the device provides in codecs-only mode.
+	check_elf_files: false,
 	compile_multilib: "64",
 	prefer: true,
 	soc_specific: true,
@@ -224,9 +262,14 @@ cc_prebuilt_library_shared {
 	target: {
 		android_arm64: {
 			srcs: ["proprietary/vendor/lib64/libdeccfg.so"],
-			shared_libs: ["libhidlbase", "vendor.dolby.hardware.dms@2.0", "libdapparamstorage", "libcutils", "libutils", "liblog", "libc++", "libc", "libm", "libdl", ],
+			shared_libs: ["libhidlbase", "libcutils", "libutils", "liblog", "libc++", "libc", "libm", "libdl"] + select(soong_config_variable("dolby", "codecs_only"), {
+				"true": [],
+				default: ["vendor.dolby.hardware.dms@2.0", "libdapparamstorage"],
+			}),
 		},
 	},
+	// NEEDED has the DMS libs, which the device provides in codecs-only mode.
+	check_elf_files: false,
 	compile_multilib: "64",
 	prefer: true,
 	soc_specific: true,
@@ -252,6 +295,10 @@ cc_prebuilt_binary {
 
 cc_prebuilt_library_shared {
 	name: "libdlbvol",
+	enabled: select(soong_config_variable("dolby", "codecs_only"), {
+		"true": false,
+		default: true,
+	}),
 	owner: "xiaomi",
 	strip: {
 		none: true,
@@ -274,6 +321,10 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
 	name: "libswdap",
+	enabled: select(soong_config_variable("dolby", "codecs_only"), {
+		"true": false,
+		default: true,
+	}),
 	owner: "xiaomi",
 	strip: {
 		none: true,
@@ -296,6 +347,10 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
 	name: "libswgamedap",
+	enabled: select(soong_config_variable("dolby", "codecs_only"), {
+		"true": false,
+		default: true,
+	}),
 	owner: "xiaomi",
 	strip: {
 		none: true,
@@ -318,6 +373,10 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
 	name: "libswvqe",
+	enabled: select(soong_config_variable("dolby", "codecs_only"), {
+		"true": false,
+		default: true,
+	}),
 	owner: "xiaomi",
 	strip: {
 		none: true,

@@ -1,0 +1,2 @@
+# Dolby Codec2 decoders (TARGET_DOLBY_CODECS_ONLY: the DMS policy comes from the device)
+/(system/vendor|vendor)/bin/hw/vendor\.dolby\.media\.c2@1\.0-service                                            u:object_r:mediacodec_exec:s0
