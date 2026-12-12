@@ -48,9 +48,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     init.dolby.rc
 
-# Overlays    
+# Overlays (head tracking on by default for new audio devices)
+ifneq ($(TARGET_DOLBY_HEAD_TRACKING),false)
 PRODUCT_PACKAGES += \
     DolbyFrameworksResCommon
+endif
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -62,8 +64,18 @@ PRODUCT_COPY_FILES += \
 # without them set TARGET_DOLBY_SPATIAL_AUDIO := false, which also keeps the
 # head tracker feature from being declared.
 ifneq ($(TARGET_DOLBY_SPATIAL_AUDIO),false)
+# Head tracking needs a head tracker sensor. Devices without one set
+# TARGET_DOLBY_HEAD_TRACKING := false: spatial audio stays, without the head
+# tracker feature and with head tracking off.
+ifneq ($(TARGET_DOLBY_HEAD_TRACKING),false)
 PRODUCT_COPY_FILES += \
     $(DOLBY_PATH)/configs/android.hardware.sensor.dynamic.head_tracker.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.dynamic.head_tracker.xml
+PRODUCT_PROPERTY_OVERRIDES += \
+       ro.audio.headtracking_enabled=true
+else
+PRODUCT_PROPERTY_OVERRIDES += \
+       ro.audio.headtracking_enabled=false
+endif
 
 # Spatial Audio: optimize spatializer effect
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -72,7 +84,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Spatial Audio: declare use of spatial audio
 PRODUCT_PROPERTY_OVERRIDES += \
        ro.audio.spatializer_enabled=true \
-       ro.audio.headtracking_enabled=true \
        ro.audio.spatializer_transaural_enabled_default=false \
        persist.vendor.audio.spatializer.speaker_enabled=true
 
