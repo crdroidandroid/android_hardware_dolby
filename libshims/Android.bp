@@ -13,5 +13,10 @@ cc_library_shared {
         "libdl",
         "libc",
     ],
+    // libdeccfg (dlopened by the Codec2 store) must bind
+    // DapParamStore::getDeviceParamCache here. A dlopened library only sees
+    // the global group and its own deps, and the executable's DT_NEEDED
+    // libraries are not in the global group unless they are DF_1_GLOBAL.
+    ldflags: ["-Wl,-z,global"],
     vendor: true,
 }
