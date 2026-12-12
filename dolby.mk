@@ -75,6 +75,13 @@ PRODUCT_PROPERTY_OVERRIDES += \
 else
 PRODUCT_PROPERTY_OVERRIDES += \
        ro.audio.headtracking_enabled=false
+
+# libspatialaudio reports head tracking as supported, and the framework
+# offers HEAD_TRACKING_MODE_RELATIVE_WORLD for it. Load the spatializer
+# through libspatialaudio_noht in audio_effects.xml instead: same effect,
+# head tracking reported as unsupported.
+PRODUCT_PACKAGES += \
+    libspatialaudio_noht
 endif
 
 # Spatial Audio: optimize spatializer effect

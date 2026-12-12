@@ -1,0 +1,23 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Spatializer effect wrapper for devices without a head tracker: forwards
+// everything to libspatialaudio and answers "not supported" when asked for
+// head tracking, so the framework only offers HEAD_TRACKING_MODE_DISABLED.
+cc_library_shared {
+    name: "libspatialaudio_noht",
+    vendor: true,
+    relative_install_path: "soundfx",
+    srcs: ["spatializer_noht.cpp"],
+    shared_libs: [
+        "libdl",
+        "liblog",
+    ],
+    header_libs: [
+        "libaudioeffects",
+        "libhardware_headers",
+    ],
+    required: ["libspatialaudio"],
+    cflags: ["-Wall", "-Werror"],
+}
