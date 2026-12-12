@@ -57,8 +57,13 @@ PRODUCT_COPY_FILES += \
     $(DOLBY_PATH)/configs/permissions/privapp-permissions-dolby.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-dolby.xml
 
 # Spatial Audio
+# Needs a spatializer output (AUDIO_OUTPUT_FLAG_SPATIALIZER) in the device's
+# audio policy and the spatializer effect in its audio_effects.xml. Devices
+# without them set TARGET_DOLBY_SPATIAL_AUDIO := false, which also keeps the
+# head tracker feature from being declared.
+ifneq ($(TARGET_DOLBY_SPATIAL_AUDIO),false)
 PRODUCT_COPY_FILES += \
-    $(DOLBY_PATH)/configs/android.hardware.sensor.dynamic.head_tracker.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.dynamic.head_tracker.xml \
+    $(DOLBY_PATH)/configs/android.hardware.sensor.dynamic.head_tracker.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.dynamic.head_tracker.xml
 
 # Spatial Audio: optimize spatializer effect
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -69,11 +74,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
        ro.audio.spatializer_enabled=true \
        ro.audio.headtracking_enabled=true \
        ro.audio.spatializer_transaural_enabled_default=false \
-       persist.vendor.audio.spatializer.speaker_enabled=true \
+       persist.vendor.audio.spatializer.speaker_enabled=true
 
 # Spatial Audio Proprietary blobs
 PRODUCT_PACKAGES += \
     libspatialaudio
+endif
 
 # Media (C2)
 PRODUCT_PACKAGES += \
@@ -85,11 +91,16 @@ PRODUCT_PACKAGES += \
     libcodec2_soft_common.vendor
 
 # Codec2 Props
+# Platform-wide Codec2 settings (dmabuf heaps for every Codec2 store, QTI
+# Codec2 audio). Devices with their own Codec2 setup opt out with
+# TARGET_DOLBY_CODEC2_PROPS := false; the Dolby decoders don't need them.
+ifneq ($(TARGET_DOLBY_CODEC2_PROPS),false)
 PRODUCT_VENDOR_PROPERTIES += \
     vendor.audio.c2.preferred=true \
     debug.c2.use_dmabufheaps=1 \
     vendor.qc2audio.suspend.enabled=true \
     vendor.qc2audio.per_frame.flac.dec.enabled=true
+endif
 
 # Dolby Props
 PRODUCT_VENDOR_PROPERTIES += \
