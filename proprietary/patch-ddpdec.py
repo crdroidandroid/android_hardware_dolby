@@ -2,10 +2,12 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 #
-# Two fixes to C2SoftDdpDec (libcodec2_soft_ddpdec.so), so the ac3/eac3
-# decoders pass CTS CodecDecoderTest, CodecDecoderValidationTest and
-# CodecDecoderPauseTest. The text segment is mapped 1:1 (LOAD 0x15c000 ->
-# 0x15c000), so file offsets equal addresses.
+# Changes to C2SoftDdpDec (libcodec2_soft_ddpdec.so). 1 and 2 make the
+# ac3/eac3 decoders pass CTS CodecDecoderTest, CodecDecoderValidationTest
+# and CodecDecoderPauseTest; 3 drops the decoder's own Dolby processing
+# and 4 sets its output level.
+# The text segment is mapped 1:1 (LOAD 0x15c000 -> 0x15c000), so file
+# offsets equal addresses.
 #
 # 1. Output timestamps. process() stamps each output with the work's input
 #    timestamp minus the decoder + in-decoder processing latency, and clamps
@@ -42,6 +44,31 @@
 #    The opened flag must be clear, or setMultiChannelPCMOutDownmix() returns
 #    early and the AProcessor gets no output channel configuration.
 #
+# 3. No decoder-side DAP. The decoder always ran a software DAP (AProcessor,
+#    Dap2Process) on the CPU: the UDC decoded to QMF (mConfig+0x58 = 1) and
+#    the DAP synthesised, processed and downmixed it to 2 channels. The DSP
+#    DAP on the output is the only Dolby processing we want, so decode to
+#    PCM and leave downmixing to the framework (AudioMixer or the
+#    spatializer):
+#        0x160f58  str xzr, [x19, #0x130]   // initDecoder: no AProcessor
+#        0x160f5c  b   0x160f88
+#        0x160f90  str wzr, [x8, #0x58]     // ddpdec_open: PCM, not QMF
+#        0x161514  nop                      // AProcessor::configChanged()
+#        0x16151c  mov w0, wzr              // getJocForceDownmixMode()
+#        0x162588  b   0x16259c             // process: skip AProcessor::process()
+#        0x15c3a8  mov w19, #8              // getOutChannelCount(): up to 8
+#    The UDC's own output setup (configOutChannel) then picks 2.0, 5.1 or
+#    7.1 from the stream, as it does for HDMI.
+#
+# 4. Output level. Without the DAP's volume leveller, line-mode DRC (the
+#    default, mConfig+0x2c = 0) plays dialnorm -31 content at about -24 dBFS
+#    RMS, far below other players. configDecoder() passes mConfig+0x2c to the
+#    UDC as its DRC mode; use mode 6 instead, which is 6 dB above line mode,
+#    still follows dialnorm and lets the UDC's overload protection keep
+#    full-scale content below 0 dBFS without clipping:
+#        0x15d2f4  mov w8, #6               // was ldr w8, [x20, #0x2c]
+#    (Modes 0, 1 and 3 measured the same as line mode, 5 is +9 dB, 4 is +12 dB.)
+#
 # Usage: patch-ddpdec.py proprietary/vendor/lib64/libcodec2_soft_ddpdec.so
 
 import hashlib
@@ -49,7 +76,7 @@ import struct
 import sys
 
 MD5_OLD = 'd64bd5f577b335ad547c8b899b162a03'
-MD5_NEW = '3e76841f5aabb5b8cf2e8ca7a16b3d2a'
+MD5_NEW = 'e7b31340f145d8b5af618fb47c5b7098'
 
 # (address, old instruction words, new instruction words)
 PATCHES = [
@@ -61,6 +88,13 @@ PATCHES = [
      [0xa9014ff4, 0x910003fd, 0xaa0003f3, 0xa9540660, 0x9405b717, 0xf9409a74,
       0xb40000b4, 0xaa1403e0, 0x9405b7ff, 0xaa1403e0, 0x9405b6c5, 0x3905be7f,
       0x17fffedd]),
+    (0x160f58, [0x52808f00, 0x9405b8b5], [0xf9009a7f, 0x1400000b]),
+    (0x160f90, [0xb9005909], [0xb900591f]),
+    (0x161514, [0x9405b78b], [0xd503201f]),
+    (0x16151c, [0x9405b78d], [0x2a1f03e0]),
+    (0x162588, [0x9405b39a], [0x14000005]),
+    (0x15c3a8, [0x52800053], [0x52800113]),
+    (0x15d2f4, [0xb9402e88], [0x528000c8]),
 ]
 
 path = sys.argv[1]
