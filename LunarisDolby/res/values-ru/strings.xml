@@ -191,4 +191,10 @@
     <string name="dolby_autoeq_search">Поиск</string>
     <string name="dolby_autoeq_active">Активный профиль</string>
     <string name="dolby_autoeq_selected">Выбранный профиль</string>
+    <string name="dolby_eq_readonly_title">АЧХ (только чтение)</string>
+    <string name="dolby_eq_a11y_previous">Предыдущая полоса</string>
+    <string name="dolby_eq_a11y_next">Следующая полоса</string>
+    <string name="dolby_eq_a11y_increase">Увеличить усиление на 1 дБ</string>
+    <string name="dolby_eq_a11y_decrease">Уменьшить усиление на 1 дБ</string>
+    <string name="dolby_eq_a11y_position">Полоса %1$d из %2$d</string>
 </resources>
