@@ -70,8 +70,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     libstagefright_foundation-v33
 
+ifneq ($(TARGET_DOLBY_OSS_DECCFG),true)
 PRODUCT_PACKAGES += \
     libshim_dolby
+endif
 
 ifneq ($(TARGET_DOLBY_CODECS_ONLY),true)
 # Init

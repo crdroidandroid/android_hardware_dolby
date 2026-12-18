@@ -279,22 +279,26 @@ cc_prebuilt_library_shared {
 	soc_specific: true,
 }
 
-cc_prebuilt_binary {
+cc_binary {
 	name: "vendor.dolby.media.c2@1.0-service",
-	owner: "xiaomi",
-	target: {
-		android_arm64: {
-			srcs: ["proprietary/vendor/bin/hw/vendor.dolby.media.c2@1.0-service"],
-			shared_libs: ["libshim_dolby", "libbase", "liblog", "libcodec2", "libutils", "android.hardware.media.c2@1.0", "android.hardware.media.c2@1.1", "android.hardware.media.c2@1.2", "libcodec2_hidl@1.0", "libcodec2_hidl@1.1", "libcodec2_hidl@1.2", "libcodec2_vndk", "libhidlbase", "libavservices_minijail", "libbinder", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl", ],
-		},
-	},
+	srcs: ["c2service/service.cpp"],
+	shared_libs: [
+		"android.hardware.media.c2@1.0",
+		"libbinder",
+		"libcodec2",
+		"libcodec2_hidl@1.0",
+		"libcodec2_store_dolby",
+		"libhidlbase",
+		"liblog",
+		"libutils",
+	] + select(soong_config_variable("dolby", "oss_deccfg"), {
+		// Dolby's libdeccfg needs libshim_dolby's getDeviceParamCache alias.
+		"true": [],
+		default: ["libshim_dolby"],
+	}),
 	compile_multilib: "64",
-	strip: {
-		none: true,
-	},
-	prefer: true,
 	relative_install_path: "hw",
-	soc_specific: true,
+	vendor: true,
 }
 
 cc_prebuilt_library_shared {
