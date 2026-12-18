@@ -184,7 +184,7 @@ cc_prebuilt_library_shared {
 	target: {
 		android_arm64: {
 			srcs: ["proprietary/vendor/lib64/libcodec2_soft_ac4dec.so"],
-			shared_libs: ["libhidlbase", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl"] + select(soong_config_variable("dolby", "oss_deccfg"), {
+			shared_libs: ["libhidlbase", "libstagefright_foundation", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl"] + select(soong_config_variable("dolby", "oss_deccfg"), {
 				"true": [],
 				default: ["libdeccfg"],
 			}),
@@ -206,7 +206,7 @@ cc_prebuilt_library_shared {
 	target: {
 		android_arm64: {
 			srcs: ["proprietary/vendor/lib64/libcodec2_soft_ddpdec.so"],
-			shared_libs: ["libhidlbase", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl"] + select(soong_config_variable("dolby", "oss_deccfg"), {
+			shared_libs: ["libhidlbase", "libstagefright_foundation", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl"] + select(soong_config_variable("dolby", "oss_deccfg"), {
 				"true": [],
 				default: ["libdeccfg"],
 			}),
@@ -219,38 +219,40 @@ cc_prebuilt_library_shared {
 	soc_specific: true,
 }
 
-cc_prebuilt_library_shared {
+// SimpleC2Component and SimpleC2Interface from frameworks/av
+// media/codec2/components/base at 2d83c00241 (Android 12), the version the
+// Dolby decoders were built against: they subclass SimpleC2Component
+// (0x120 bytes). Built here against the current libstagefright_foundation.
+cc_library_shared {
 	name: "libcodec2_soft_dolby",
-	owner: "xiaomi",
-	strip: {
-		none: true,
-	},
-	target: {
-		android_arm64: {
-			srcs: ["proprietary/vendor/lib64/libcodec2_soft_dolby.so"],
-			shared_libs: ["libbase", "libcodec2", "libcodec2_vndk", "libutils", "libcutils", "liblog", "libstagefright_foundation-v33", "libc++", "libc", "libm", "libdl", ],
-		},
-	},
+	defaults: ["libcodec2-impl-defaults"],
+	srcs: [
+		"c2base/SimpleC2Component.cpp",
+		"c2base/SimpleC2Interface.cpp",
+	],
+	local_include_dirs: ["c2base/include"],
+	shared_libs: [
+		"libcutils",
+		"liblog",
+		"libsfplugin_ccodec_utils",
+		"libstagefright_foundation",
+	],
 	compile_multilib: "64",
-	prefer: true,
-	soc_specific: true,
+	vendor: true,
 }
 
-cc_prebuilt_library_shared {
+cc_library_shared {
 	name: "libcodec2_store_dolby",
-	owner: "xiaomi",
-	strip: {
-		none: true,
-	},
-	target: {
-		android_arm64: {
-			srcs: ["proprietary/vendor/lib64/libcodec2_store_dolby.so"],
-			shared_libs: ["libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libc++", "libc", "libm", "libdl", ],
-		},
-	},
+	defaults: ["libcodec2-impl-defaults"],
+	srcs: ["c2store/C2DolbyComponentStore.cpp"],
+	shared_libs: [
+		"libbase",
+		"libcutils",
+		"liblog",
+		"libutils",
+	],
 	compile_multilib: "64",
-	prefer: true,
-	soc_specific: true,
+	vendor: true,
 }
 
 cc_prebuilt_library_shared {

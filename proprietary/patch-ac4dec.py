@@ -24,6 +24,11 @@
 # device can ship an OSS libdeccfg without the DMS libs:
 #     0x288a10  .dynamic[1].d_val = .dynstr offset of "libhidlbase.so"
 #
+# Likewise it only takes MEDIA_MIMETYPE_AUDIO_AC4 from
+# libstagefright_foundation-v33.so, which the current libstagefright_foundation.so
+# exports too, so rename that DT_NEEDED string in place:
+#     0x2a096c  "libstagefright_foundation-v33.so" -> "libstagefright_foundation.so"
+#
 # Usage: patch-ac4dec.py proprietary/vendor/lib64/libcodec2_soft_ac4dec.so
 
 import hashlib
@@ -31,12 +36,13 @@ import struct
 import sys
 
 MD5_OLD = '026d0c8268cef33ba7f2bc24bf7d3fdc'
-MD5_NEW = 'ddeec49c99425fcd43194a28982831da'
+MD5_NEW = '2c6137367b46499760089637d03e9548'
 
 # (address, old instruction words, new instruction words)
 PATCHES = [
     (0x11d2f8, [0xa9be7bfd, 0xf9000bf3, 0x910003fd], [0x52800020, 0xd50323bf, 0xd65f03c0]),
     (0x288a10, [0x10619], [0x1060a]),
+    (0x2a0980, [0x6f697461, 0x33762d6e, 0x6f732e33], [0x6f697461, 0x6f732e6e, 0x0]),
 ]
 
 path = sys.argv[1]

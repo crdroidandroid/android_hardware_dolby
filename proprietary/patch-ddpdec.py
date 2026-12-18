@@ -5,7 +5,7 @@
 # Changes to C2SoftDdpDec (libcodec2_soft_ddpdec.so). 1 and 2 make the
 # ac3/eac3 decoders pass CTS CodecDecoderTest, CodecDecoderValidationTest
 # and CodecDecoderPauseTest; 3 drops the decoder's own Dolby processing
-# and 4 sets its output level; 5 drops a library it does not use.
+# and 4 sets its output level; 5 and 6 drop libraries it does not need.
 # The text segment is mapped 1:1 (LOAD 0x15c000 -> 0x15c000), so file
 # offsets equal addresses.
 #
@@ -75,6 +75,12 @@
 #    loads once, so a device can ship an OSS libdeccfg without the DMS libs:
 #        0x2d8808  .dynamic[1].d_val = .dynstr offset of "libhidlbase.so"
 #
+# 6. No libstagefright_foundation-v33.so. The decoder only takes
+#    MEDIA_MIMETYPE_AUDIO_EAC3_JOC from it, which the current
+#    libstagefright_foundation.so exports too. Rename the DT_NEEDED string in
+#    place (nothing else points into it):
+#        0x2f8474  "libstagefright_foundation-v33.so" -> "libstagefright_foundation.so"
+#
 # Usage: patch-ddpdec.py proprietary/vendor/lib64/libcodec2_soft_ddpdec.so
 
 import hashlib
@@ -82,7 +88,7 @@ import struct
 import sys
 
 MD5_OLD = 'd64bd5f577b335ad547c8b899b162a03'
-MD5_NEW = 'da7cbd1ee624332b7fe01aef39997ecd'
+MD5_NEW = 'd9c622c64350e97584834fab79eb700d'
 
 # (address, old instruction words, new instruction words)
 PATCHES = [
@@ -102,6 +108,7 @@ PATCHES = [
     (0x15c3a8, [0x52800053], [0x52800113]),
     (0x15d2f4, [0xb9402e88], [0x528000c8]),
     (0x2d8808, [0x1a121], [0x1a112]),
+    (0x2f8488, [0x6f697461, 0x33762d6e, 0x6f732e33], [0x6f697461, 0x6f732e6e, 0x0]),
 ]
 
 path = sys.argv[1]

@@ -66,9 +66,11 @@ endif
 PRODUCT_COPY_FILES += \
     $(DOLBY_PATH)/configs/media_codecs_dolby_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby_audio.xml
 
-# Dolby VNDK libs
+# Dolby VNDK libs, for the Dolby effect and DMS blobs
+ifneq ($(TARGET_DOLBY_CODECS_ONLY),true)
 PRODUCT_PACKAGES += \
     libstagefright_foundation-v33
+endif
 
 ifneq ($(TARGET_DOLBY_OSS_DECCFG),true)
 PRODUCT_PACKAGES += \
