@@ -32,6 +32,13 @@ ifeq ($(TARGET_DOLBY_CODECS_ONLY),true)
 $(call soong_config_set,dolby,codecs_only,true)
 endif
 
+# TARGET_DOLBY_OSS_DECCFG := true: the device ships its own libdeccfg (e.g.
+# libdeccfg-oss from dolby-oss) in place of the prebuilt. The decoders link no
+# DMS library themselves, so the DMS libs can then go.
+ifeq ($(TARGET_DOLBY_OSS_DECCFG),true)
+$(call soong_config_set,dolby,oss_deccfg,true)
+endif
+
 ifneq ($(TARGET_DOLBY_CODECS_ONLY),true)
 # Enable codec support
 AUDIO_FEATURE_ENABLED_DS2_DOLBY_DAP := true

@@ -5,7 +5,7 @@
 # Changes to C2SoftDdpDec (libcodec2_soft_ddpdec.so). 1 and 2 make the
 # ac3/eac3 decoders pass CTS CodecDecoderTest, CodecDecoderValidationTest
 # and CodecDecoderPauseTest; 3 drops the decoder's own Dolby processing
-# and 4 sets its output level.
+# and 4 sets its output level; 5 drops a library it does not use.
 # The text segment is mapped 1:1 (LOAD 0x15c000 -> 0x15c000), so file
 # offsets equal addresses.
 #
@@ -69,6 +69,12 @@
 #        0x15d2f4  mov w8, #6               // was ldr w8, [x20, #0x2c]
 #    (Modes 0, 1 and 3 measured the same as line mode, 5 is +9 dB, 4 is +12 dB.)
 #
+# 5. No vendor.dolby.hardware.dms@2.0.so. The decoder imports nothing from it
+#    (libdeccfg is the DMS client), but it is the second DT_NEEDED entry. Point
+#    that entry at the first one's name, libhidlbase.so, which the linker
+#    loads once, so a device can ship an OSS libdeccfg without the DMS libs:
+#        0x2d8808  .dynamic[1].d_val = .dynstr offset of "libhidlbase.so"
+#
 # Usage: patch-ddpdec.py proprietary/vendor/lib64/libcodec2_soft_ddpdec.so
 
 import hashlib
@@ -76,7 +82,7 @@ import struct
 import sys
 
 MD5_OLD = 'd64bd5f577b335ad547c8b899b162a03'
-MD5_NEW = 'e7b31340f145d8b5af618fb47c5b7098'
+MD5_NEW = 'da7cbd1ee624332b7fe01aef39997ecd'
 
 # (address, old instruction words, new instruction words)
 PATCHES = [
@@ -95,6 +101,7 @@ PATCHES = [
     (0x162588, [0x9405b39a], [0x14000005]),
     (0x15c3a8, [0x52800053], [0x52800113]),
     (0x15d2f4, [0xb9402e88], [0x528000c8]),
+    (0x2d8808, [0x1a121], [0x1a112]),
 ]
 
 path = sys.argv[1]

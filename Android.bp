@@ -184,13 +184,13 @@ cc_prebuilt_library_shared {
 	target: {
 		android_arm64: {
 			srcs: ["proprietary/vendor/lib64/libcodec2_soft_ac4dec.so"],
-			shared_libs: ["libhidlbase", "libdeccfg", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl"] + select(soong_config_variable("dolby", "codecs_only"), {
+			shared_libs: ["libhidlbase", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl"] + select(soong_config_variable("dolby", "oss_deccfg"), {
 				"true": [],
-				default: ["vendor.dolby.hardware.dms@2.0"],
+				default: ["libdeccfg"],
 			}),
 		},
 	},
-	// NEEDED has the DMS libs, which the device provides in codecs-only mode.
+	// NEEDED has libdeccfg, which the device provides with oss_deccfg.
 	check_elf_files: false,
 	compile_multilib: "64",
 	prefer: true,
@@ -206,13 +206,13 @@ cc_prebuilt_library_shared {
 	target: {
 		android_arm64: {
 			srcs: ["proprietary/vendor/lib64/libcodec2_soft_ddpdec.so"],
-			shared_libs: ["libhidlbase", "libdeccfg", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl"] + select(soong_config_variable("dolby", "codecs_only"), {
+			shared_libs: ["libhidlbase", "libstagefright_foundation-v33", "libcutils", "libbase", "liblog", "libcodec2", "libcodec2_vndk", "libutils", "libcodec2_soft_dolby", "libcodec2_store_dolby", "libc++", "libc", "libm", "libdl"] + select(soong_config_variable("dolby", "oss_deccfg"), {
 				"true": [],
-				default: ["vendor.dolby.hardware.dms@2.0"],
+				default: ["libdeccfg"],
 			}),
 		},
 	},
-	// NEEDED has the DMS libs, which the device provides in codecs-only mode.
+	// NEEDED has libdeccfg, which the device provides with oss_deccfg.
 	check_elf_files: false,
 	compile_multilib: "64",
 	prefer: true,
@@ -255,6 +255,10 @@ cc_prebuilt_library_shared {
 
 cc_prebuilt_library_shared {
 	name: "libdeccfg",
+	enabled: select(soong_config_variable("dolby", "oss_deccfg"), {
+		"true": false,
+		default: true,
+	}),
 	owner: "xiaomi",
 	strip: {
 		none: true,

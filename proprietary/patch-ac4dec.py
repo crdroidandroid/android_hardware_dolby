@@ -18,6 +18,12 @@
 # enhancement, and renders the presentation to plain stereo (output channel
 # config 0x200) itself; that rendering is part of AC-4 decoding.
 #
+# The decoder imports nothing from vendor.dolby.hardware.dms@2.0.so (libdeccfg
+# is the DMS client), but it is the second DT_NEEDED entry. Point that entry at
+# the first one's name, libhidlbase.so, which the linker loads once, so a
+# device can ship an OSS libdeccfg without the DMS libs:
+#     0x288a10  .dynamic[1].d_val = .dynstr offset of "libhidlbase.so"
+#
 # Usage: patch-ac4dec.py proprietary/vendor/lib64/libcodec2_soft_ac4dec.so
 
 import hashlib
@@ -25,11 +31,12 @@ import struct
 import sys
 
 MD5_OLD = '026d0c8268cef33ba7f2bc24bf7d3fdc'
-MD5_NEW = 'b0ed84b053f1da37b64c05ac3d060327'
+MD5_NEW = 'ddeec49c99425fcd43194a28982831da'
 
 # (address, old instruction words, new instruction words)
 PATCHES = [
     (0x11d2f8, [0xa9be7bfd, 0xf9000bf3, 0x910003fd], [0x52800020, 0xd50323bf, 0xd65f03c0]),
+    (0x288a10, [0x10619], [0x1060a]),
 ]
 
 path = sys.argv[1]
