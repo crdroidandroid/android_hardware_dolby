@@ -197,5 +197,10 @@ PRODUCT_PACKAGES += \
     libcodec2_soft_ddpdec \
     libcodec2_soft_dolby \
     libcodec2_store_dolby \
-    libdeccfg \
     vendor.dolby.media.c2@1.0-service
+
+# The prebuilt libdeccfg is disabled when the device ships its own.
+ifneq ($(TARGET_DOLBY_OSS_DECCFG),true)
+PRODUCT_PACKAGES += \
+    libdeccfg
+endif
