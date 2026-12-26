@@ -19,6 +19,29 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.pow
 
+/**
+ * Raises a bar once and then rests. An endless animation here makes the whole
+ * device draw at the full refresh rate for as long as the window is visible.
+ */
+@Composable
+private fun rememberBarHeight(
+    initialValue: Float,
+    targetValue: Float,
+    durationMillis: Int
+): State<Float> {
+    val height = remember { Animatable(initialValue) }
+    LaunchedEffect(targetValue) {
+        height.animateTo(
+            targetValue = targetValue,
+            animationSpec = tween(
+                durationMillis = durationMillis,
+                easing = FastOutSlowInEasing
+            )
+        )
+    }
+    return height.asState()
+}
+
 @Composable
 fun AnimatedEqualizerIconDynamic(
     modifier: Modifier = Modifier,
@@ -26,20 +49,13 @@ fun AnimatedEqualizerIconDynamic(
     size: Dp = 24.dp,
     barCount: Int = 5
 ) {
-    val infiniteTransition = rememberInfiniteTransition(label = "equalizer_dynamic")
-    
     val barHeights = List(barCount) { index ->
-        infiniteTransition.animateFloat(
+        val normalizedPosition = index.toFloat() / (barCount - 1)
+        val centerOffset = (normalizedPosition - 0.5f) * 2
+        rememberBarHeight(
             initialValue = 0.2f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(
-                    durationMillis = 800 + (index * 50),
-                    easing = FastOutSlowInEasing
-                ),
-                repeatMode = RepeatMode.Reverse
-            ),
-            label = "bar_height_$index"
+            targetValue = 1.0f - (centerOffset * centerOffset * 0.6f),
+            durationMillis = 800 + (index * 50)
         )
     }
 
@@ -85,24 +101,15 @@ fun AnimatedEqualizerHeader(
     height: Dp = 56.dp,
     barCount: Int = 9
 ) {
-    val infiniteTransition = rememberInfiniteTransition(label = "equalizer_header")
-    
     val barHeights = List(barCount) { index ->
         val normalizedPosition = index.toFloat() / (barCount - 1)
         val centerOffset = kotlin.math.abs((normalizedPosition - 0.5f) * 2)
         val heightScale = 1.0f - (centerOffset * centerOffset * 0.6f)
         
-        infiniteTransition.animateFloat(
+        rememberBarHeight(
             initialValue = 0.25f * heightScale,
             targetValue = 0.95f * heightScale,
-            animationSpec = infiniteRepeatable(
-                animation = tween(
-                    durationMillis = 900 + (index * 60),
-                    easing = FastOutSlowInEasing
-                ),
-                repeatMode = RepeatMode.Reverse
-            ),
-            label = "bar_height_$index"
+            durationMillis = 900 + (index * 60)
         )
     }
 
