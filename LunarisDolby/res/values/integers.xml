@@ -13,4 +13,9 @@
     <integer name="dialogue_enhancer_min">1</integer>
     <integer name="dialogue_enhancer_max">12</integer>
 
+    <!-- Default profiles of the media content rules. The profile ids are those of the
+         tuning file, which is not the same on every device. -->
+    <integer name="dolby_media_profile_game">3</integer>
+    <integer name="dolby_media_profile_speech">4</integer>
+
 </resources>

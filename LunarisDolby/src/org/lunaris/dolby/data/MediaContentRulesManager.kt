@@ -8,14 +8,15 @@ package org.lunaris.dolby.data
 import android.content.Context
 import org.json.JSONObject
 import org.lunaris.dolby.DolbyConstants
+import org.lunaris.dolby.R
 
-class MediaContentRulesManager(context: Context) {
+class MediaContentRulesManager(private val context: Context) {
 
     private val prefs = context.getSharedPreferences("dolby_prefs", Context.MODE_PRIVATE)
 
     fun getProfileForContentType(contentType: String): Int {
         val key = profilePrefKey(contentType) ?: return -1
-        return prefs.getInt(key, defaultProfileFor(contentType))
+        return prefs.getInt(key, defaultProfileFor(context, contentType))
     }
 
     fun setProfileForContentType(contentType: String, profileId: Int) {
@@ -70,12 +71,12 @@ class MediaContentRulesManager(context: Context) {
     companion object {
         val CONTENT_TYPES = listOf("music", "video", "game", "speech")
 
-        /** Default Dolby profile id for a media content type (no Context required). */
-        fun defaultProfileFor(contentType: String): Int = when (contentType.lowercase()) {
+        /** Default Dolby profile id for a media content type; depends on the tuning file. */
+        fun defaultProfileFor(context: Context, contentType: String): Int = when (contentType.lowercase()) {
             "music" -> 2
             "video", "movie" -> 1
-            "game" -> 3
-            "speech", "podcast" -> 4
+            "game" -> context.resources.getInteger(R.integer.dolby_media_profile_game)
+            "speech", "podcast" -> context.resources.getInteger(R.integer.dolby_media_profile_speech)
             else -> -1
         }
 

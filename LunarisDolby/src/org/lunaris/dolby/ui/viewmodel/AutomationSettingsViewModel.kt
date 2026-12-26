@@ -34,10 +34,10 @@ data class AutomationSettingsUiState(
     val sleepMinutes: Int = 30,
     val widgetSleepMinutes: Int = DolbyConstants.DEFAULT_WIDGET_SLEEP_MINUTES,
     val activeTimer: SleepTimerConfig? = null,
-    val musicProfile: Int = MediaContentRulesManager.defaultProfileFor("music"),
-    val videoProfile: Int = MediaContentRulesManager.defaultProfileFor("video"),
-    val gameProfile: Int = MediaContentRulesManager.defaultProfileFor("game"),
-    val speechProfile: Int = MediaContentRulesManager.defaultProfileFor("speech"),
+    val musicProfile: Int,
+    val videoProfile: Int,
+    val gameProfile: Int,
+    val speechProfile: Int,
     val packageOverrides: Map<String, String> = emptyMap()
 )
 

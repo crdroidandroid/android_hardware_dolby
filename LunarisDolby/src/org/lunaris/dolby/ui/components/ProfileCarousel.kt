@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -53,7 +54,11 @@ fun ProfileCarousel(
         0 to Icons.Default.AutoAwesome,
         1 to Icons.Default.Movie,
         2 to Icons.Default.MusicNote,
-        3 to Icons.Default.SportsEsports,
+        3 to if (booleanResource(R.bool.dolby_profile_3_is_voice)) {
+            Icons.Default.RecordVoiceOver
+        } else {
+            Icons.Default.SportsEsports
+        },
         4 to Icons.Default.Work,
         5 to Icons.Default.Coffee,
         6 to Icons.Default.Favorite

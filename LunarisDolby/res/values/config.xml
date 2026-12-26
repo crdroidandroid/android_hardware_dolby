@@ -8,4 +8,8 @@
     <!-- Whether stereo widening levels are supported -->
     <bool name="dolby_stereo_widening_supported">true</bool>
 
+    <!-- Whether profile 3 of the tuning file is the voice profile and not the game one.
+         A device that sets this also overlays the string dolby_profile_game. -->
+    <bool name="dolby_profile_3_is_voice">false</bool>
+
 </resources>

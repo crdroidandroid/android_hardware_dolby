@@ -1,0 +1,2 @@
+android.hardware.media.c2.IComponentStore/default9                               u:object_r:hal_codec2_service:s0
+vendor.dolby.dms.IDms/default                                                    u:object_r:hal_aidl_dms_service:s0
