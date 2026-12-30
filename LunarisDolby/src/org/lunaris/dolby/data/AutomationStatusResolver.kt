@@ -54,8 +54,7 @@ class AutomationStatusResolver(context: Context) {
                 bluetoothRuleName = btRule?.displayName,
                 mediaContentType = mediaType,
                 atmosContentActive = prefs.getBoolean(DolbyConstants.PREF_ATMOS_CONTENT_ACTIVE, false),
-                dolbyEffectHealthy = effectHealthy,
-                spatialAudioEnabled = prefs.getBoolean(DolbyConstants.PREF_SPATIAL_AUDIO_ENABLED, false)
+                dolbyEffectHealthy = effectHealthy
             )
         } catch (e: Exception) {
             DolbyConstants.dlog("AutomationStatus", "resolve failed: ${e.message}")
@@ -68,8 +67,7 @@ class AutomationStatusResolver(context: Context) {
                 bluetoothRuleName = null,
                 mediaContentType = null,
                 atmosContentActive = false,
-                dolbyEffectHealthy = false,
-                spatialAudioEnabled = false
+                dolbyEffectHealthy = false
             )
         }
     }

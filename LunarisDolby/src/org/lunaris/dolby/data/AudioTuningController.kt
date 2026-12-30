@@ -43,7 +43,6 @@ internal class AudioTuningController(
         applyVirtualBass(profile)
         applyHeadphoneVirtualizerTuning(profile)
         applyCalibrationBoost()
-        applySpatialMaster(profile)
     }
 
     /**
@@ -335,22 +334,6 @@ internal class AudioTuningController(
             else -> 0
         }
         DolbyHalBridge.applyCalibrationBoost(context, boost)
-    }
-
-    // --- Spatial master (PREF_SPATIAL_AUDIO_ENABLED) ---
-
-    fun isSpatialAudioEnabled(): Boolean =
-        defaultPrefs.getBoolean(DolbyConstants.PREF_SPATIAL_AUDIO_ENABLED, false)
-
-    fun setSpatialAudioEnabled(enabled: Boolean) {
-        defaultPrefs.edit()
-            .putBoolean(DolbyConstants.PREF_SPATIAL_AUDIO_ENABLED, enabled)
-            .apply()
-        applySpatialMaster()
-    }
-
-    private fun applySpatialMaster(@Suppress("UNUSED_PARAMETER") profile: Int = -1) {
-        audioEngine.applySpatialProcessing(forceCrossfeed = isSpatialAudioEnabled())
     }
 
     private fun setDapInt(param: DsParam, profile: Int, value: Int) {

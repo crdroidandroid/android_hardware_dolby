@@ -85,21 +85,6 @@ class AudioEnginePreferences(context: Context) {
     fun isLoudnessPresetsEnabled(): Boolean =
         prefs.getBoolean(DolbyConstants.PREF_LOUDNESS_PRESETS_ENABLED, true)
 
-    fun isStereoBalanceEnabled(): Boolean =
-        prefs.getBoolean(DolbyConstants.PREF_STEREO_BALANCE_ENABLED, false)
-
-    fun getStereoBalance(): Int =
-        prefs.getInt(DolbyConstants.PREF_STEREO_BALANCE_VALUE, 0).coerceIn(-100, 100)
-
-    fun isMonoMixEnabled(): Boolean =
-        prefs.getBoolean(DolbyConstants.PREF_MONO_MIX_ENABLED, false)
-
-    fun isCrossfeedEnabled(): Boolean =
-        prefs.getBoolean(DolbyConstants.PREF_CROSSFEED_ENABLED, false)
-
-    fun getCrossfeedStrength(): Int =
-        prefs.getInt(DolbyConstants.PREF_CROSSFEED_STRENGTH, 50).coerceIn(0, 100)
-
     fun isHighPassEnabled(): Boolean =
         prefs.getBoolean(DolbyConstants.PREF_HIGH_PASS_ENABLED, false)
 

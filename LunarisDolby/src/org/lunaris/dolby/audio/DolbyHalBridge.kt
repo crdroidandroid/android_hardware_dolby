@@ -64,20 +64,5 @@ object DolbyHalBridge {
         DolbyConstants.dlog(TAG, "calibration_boost=$value applied=$applied")
     }
 
-    /**
-     * No-op on purpose: DAX has no stereo-balance, mono-mix or crossfeed parameter, so these
-     * names are not in the libdlbdsservice.so table either.
-     */
-    fun applySpatialAudio(
-        context: Context,
-        balanceEnabled: Boolean,
-        balance: Int,
-        monoEnabled: Boolean,
-        crossfeedEnabled: Boolean,
-        crossfeedStrength: Int
-    ) {
-        DolbyConstants.dlog(TAG, "spatial audio not applied: DAX has no balance/mono/crossfeed parameter")
-    }
-
     private const val TAG = "DolbyHalBridge"
 }

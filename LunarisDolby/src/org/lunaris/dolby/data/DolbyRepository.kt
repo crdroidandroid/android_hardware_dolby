@@ -1029,9 +1029,8 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
         LoudnessPresetManager.applyToProfile(this, getCurrentProfile(), preset, audioEnginePrefs)
     }
 
-    fun refreshSpatialAndGeq(profile: Int = getCurrentProfile()) {
+    fun refreshGeq(profile: Int = getCurrentProfile()) {
         audioTuning.pushGeqToHardware(profile)
-        audioTuning.applyAll(profile)
     }
 
     fun isOutputBoostEnabled(profile: Int) = audioTuning.isOutputBoostEnabled(profile)
@@ -1065,8 +1064,7 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
     fun getVirtualBassSlopeGain(profile: Int) = audioTuning.getVirtualBassSlopeGain(profile)
     fun setVirtualBassDetails(profile: Int, mode: Int, overallGain: Int, slopeGain: Int) =
         audioTuning.setVirtualBassDetails(profile, mode, overallGain, slopeGain)
-    fun isSpatialAudioEnabled() = audioTuning.isSpatialAudioEnabled()
-    fun setSpatialAudioEnabled(enabled: Boolean) = audioTuning.setSpatialAudioEnabled(enabled)
+
 
     fun getCalibrationBoostSpeaker() = audioTuning.getCalibrationBoostSpeaker()
     fun getCalibrationBoostHeadphone() = audioTuning.getCalibrationBoostHeadphone()

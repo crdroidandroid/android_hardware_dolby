@@ -197,8 +197,7 @@ data class AutomationStatus(
     val bluetoothRuleName: String?,
     val mediaContentType: String?,
     val atmosContentActive: Boolean,
-    val dolbyEffectHealthy: Boolean,
-    val spatialAudioEnabled: Boolean
+    val dolbyEffectHealthy: Boolean
 )
 
 sealed class ScheduledProfileUiState {

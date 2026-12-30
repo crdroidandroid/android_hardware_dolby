@@ -200,7 +200,7 @@ private fun ModernAdvancedSettingsContent(
                             onCheckedChange = {
                                 highPassOn = it
                                 engine.setBoolean(org.lunaris.dolby.DolbyConstants.PREF_HIGH_PASS_ENABLED, it)
-                                repository.refreshSpatialAndGeq(state.settings.currentProfile)
+                                repository.refreshGeq(state.settings.currentProfile)
                             },
                             icon = Icons.Default.FilterList
                         )
@@ -216,7 +216,7 @@ private fun ModernAdvancedSettingsContent(
                                             .edit()
                                             .putInt(org.lunaris.dolby.DolbyConstants.PREF_HIGH_PASS_HZ, it.toInt())
                                             .apply()
-                                        repository.refreshSpatialAndGeq(state.settings.currentProfile)
+                                        repository.refreshGeq(state.settings.currentProfile)
                                     },
                                     valueRange = 20f..120f,
                                     steps = 10,
