@@ -200,7 +200,8 @@ class CustomDolbyPresetStore(
         val prefs = host.getProfilePrefs(profile)
         return JSONObject().apply {
             put("id", profile)
-            prefs.all.forEach { (key, value) ->
+            // Sorted, so that equal settings give equal text.
+            prefs.all.toSortedMap().forEach { (key, value) ->
                 when (value) {
                     is Boolean -> put(key, value)
                     is Int -> put(key, value)
@@ -213,7 +214,8 @@ class CustomDolbyPresetStore(
     }
 
     fun restoreProfilePrefs(profile: Int, json: JSONObject) {
-        val editor = host.getProfilePrefs(profile).edit()
+        // Settings that are not in the file were factory when it was saved.
+        val editor = host.getProfilePrefs(profile).edit().clear()
         val keys = json.keys()
         while (keys.hasNext()) {
             val key = keys.next()

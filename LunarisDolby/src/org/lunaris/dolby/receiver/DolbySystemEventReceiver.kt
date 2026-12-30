@@ -19,7 +19,7 @@ class DolbySystemEventReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             PowerManager.ACTION_POWER_SAVE_MODE_CHANGED -> {
-                DolbyAutomationCoordinator.applyBatterySaverIfNeeded(context)
+                DolbyAutomationCoordinator.updateBatterySaverState(context)
             }
             "android.app.action.INTERRUPTION_FILTER_CHANGED" -> {
                 val nm = context.getSystemService(android.app.NotificationManager::class.java)

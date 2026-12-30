@@ -42,23 +42,20 @@ object DolbyHalBridge {
         DolbyConstants.dlog(TAG, "virtual_bass=$flag mode=$vbMode overall=$overall slope=$slope applied=$applied")
     }
 
-    fun applyHeadphoneVirtualizerTuning(
-        context: Context,
-        mode: Int,
-        lrAngle: Int,
-        startBand: Int
-    ) {
-        val virtMode = mode.coerceIn(0, 1)
-        val angle = lrAngle.coerceIn(0, DolbyConstants.HP_VIRT_LR_ANGLE_MAX)
-        val band = startBand.coerceIn(0, DolbyConstants.HP_VIRT_START_BAND_MAX)
-        val applied = DolbyDmsBridge.setIntParams(
-            linkedMapOf(
-                DolbyDmsBridge.Param.HEADPHONE_VIRTUALIZER_MODE to virtMode,
-                DolbyDmsBridge.Param.HEADPHONE_VIRTUALIZER_STEERER_SOURCE_DISTANCE to angle,
-                DolbyDmsBridge.Param.VIRTUALIZER_START_BAND to band
-            )
-        )
-        DolbyConstants.dlog(TAG, "hp_virt_tuning mode=$virtMode angle=$angle startBand=$band applied=$applied")
+    /** A null value is left as the engine has it. */
+    fun applyHeadphoneVirtualizerTuning(mode: Int?, lrAngle: Int?, startBand: Int?) {
+        val values = linkedMapOf<DolbyDmsBridge.Param, Int>()
+        mode?.let { values[DolbyDmsBridge.Param.HEADPHONE_VIRTUALIZER_MODE] = it.coerceIn(0, 1) }
+        lrAngle?.let {
+            values[DolbyDmsBridge.Param.HEADPHONE_VIRTUALIZER_STEERER_SOURCE_DISTANCE] =
+                it.coerceIn(0, DolbyConstants.HP_VIRT_LR_ANGLE_MAX)
+        }
+        startBand?.let {
+            values[DolbyDmsBridge.Param.VIRTUALIZER_START_BAND] =
+                it.coerceIn(0, DolbyConstants.HP_VIRT_START_BAND_MAX)
+        }
+        val applied = DolbyDmsBridge.setIntParams(values)
+        DolbyConstants.dlog(TAG, "hp_virt_tuning mode=$mode angle=$lrAngle startBand=$startBand applied=$applied")
     }
 
     fun applyCalibrationBoost(context: Context, boost: Int) {

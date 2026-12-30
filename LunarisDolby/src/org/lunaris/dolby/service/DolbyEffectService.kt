@@ -147,7 +147,7 @@ class DolbyEffectService : Service() {
         // Must reach startForeground before any HAL/prefs work that might throw.
         promoteForeground()
         try {
-            DolbyAutomationCoordinator.applyBatterySaverIfNeeded(this)
+            DolbyAutomationCoordinator.updateBatterySaverState(this)
             DolbyAutomationCoordinator.applyGameLatencyMode(this)
             DolbyAutomationCoordinator.enforceSafeListeningLimit(this)
             val currentDevice = getCurrentOutputDevice()

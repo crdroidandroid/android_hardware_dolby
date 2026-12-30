@@ -81,6 +81,7 @@ class AutomationSettingsViewModel(application: Application) : AndroidViewModel(a
     fun setBatterySaver(enabled: Boolean) {
         prefs.edit().putBoolean(DolbyConstants.PREF_BATTERY_SAVER_MODE, enabled).apply()
         _uiState.update { it.copy(batterySaver = enabled) }
+        DolbyAutomationCoordinator.updateBatterySaverState(getApplication())
     }
 
     fun setAutoCall(enabled: Boolean) {

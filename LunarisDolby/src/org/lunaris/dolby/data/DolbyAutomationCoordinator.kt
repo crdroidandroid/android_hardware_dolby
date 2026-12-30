@@ -8,7 +8,6 @@ package org.lunaris.dolby.data
 import android.content.Context
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
-import android.os.PowerManager
 import org.lunaris.dolby.DolbyConstants
 import org.lunaris.dolby.domain.models.ProfileChangeSource
 import org.lunaris.dolby.domain.models.SleepTimerAction
@@ -129,18 +128,10 @@ object DolbyAutomationCoordinator {
         }
     }
 
-    fun applyBatterySaverIfNeeded(context: Context) {
-        val prefs = context.getSharedPreferences("dolby_prefs", Context.MODE_PRIVATE)
-        if (!prefs.getBoolean(DolbyConstants.PREF_BATTERY_SAVER_MODE, false)) return
-
-        val powerManager = context.getSystemService(PowerManager::class.java) ?: return
-        if (!powerManager.isPowerSaveMode) return
-
+    fun updateBatterySaverState(context: Context) {
         val repository = DolbyRepository(context)
         try {
-            val profile = repository.getCurrentProfile()
-            repository.setHeadphoneVirtualizerEnabled(profile, false)
-            repository.setSpeakerVirtualizerEnabled(profile, false)
+            repository.updateBatterySaverState()
         } finally {
             repository.close()
         }
