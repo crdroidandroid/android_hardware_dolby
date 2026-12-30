@@ -26,7 +26,6 @@ data class AutomationSettingsUiState(
     val batterySaver: Boolean = false,
     val autoCall: Boolean = true,
     val mediaDetect: Boolean = false,
-    val gameLatency: Boolean = false,
     val focusMode: Boolean = false,
     val simpleUi: Boolean = false,
     val amoled: Boolean = false,
@@ -62,7 +61,6 @@ class AutomationSettingsViewModel(application: Application) : AndroidViewModel(a
             batterySaver = prefs.getBoolean(DolbyConstants.PREF_BATTERY_SAVER_MODE, false),
             autoCall = prefs.getBoolean(DolbyConstants.PREF_AUTO_DISABLE_ON_CALL, true),
             mediaDetect = prefs.getBoolean(DolbyConstants.PREF_MEDIA_CONTENT_DETECTION, false),
-            gameLatency = prefs.getBoolean(DolbyConstants.PREF_GAME_LATENCY_MODE, false),
             focusMode = prefs.getBoolean(DolbyConstants.PREF_FOCUS_MODE_INTEGRATION, false),
             simpleUi = prefs.getBoolean(DolbyConstants.PREF_SIMPLE_UI_MODE, false),
             amoled = prefs.getBoolean(DolbyConstants.PREF_AMOLED_THEME, false),
@@ -92,12 +90,6 @@ class AutomationSettingsViewModel(application: Application) : AndroidViewModel(a
     fun setMediaDetect(enabled: Boolean) {
         prefs.edit().putBoolean(DolbyConstants.PREF_MEDIA_CONTENT_DETECTION, enabled).apply()
         _uiState.update { it.copy(mediaDetect = enabled) }
-    }
-
-    fun setGameLatency(enabled: Boolean) {
-        prefs.edit().putBoolean(DolbyConstants.PREF_GAME_LATENCY_MODE, enabled).apply()
-        _uiState.update { it.copy(gameLatency = enabled) }
-        DolbyAutomationCoordinator.applyGameLatencyMode(getApplication())
     }
 
     fun setFocusMode(enabled: Boolean) {

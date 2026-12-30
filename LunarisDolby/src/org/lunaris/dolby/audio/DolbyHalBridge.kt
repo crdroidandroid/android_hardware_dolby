@@ -65,18 +65,8 @@ object DolbyHalBridge {
     }
 
     /**
-     * No-op on purpose: DAX has no game-latency parameter. Neither "game-latency-mode" nor
-     * "dolby-low-latency" exists in the libdlbdsservice.so name table, so there is no engine
-     * side to set. Kept so the call sites stay intact until the setting is either wired to a
-     * real mechanism or removed from the UI.
-     */
-    fun applyGameLatencyHal(context: Context, enabled: Boolean) {
-        DolbyConstants.dlog(TAG, "game_latency=$enabled not applied: DAX has no such parameter")
-    }
-
-    /**
      * No-op on purpose: DAX has no stereo-balance, mono-mix or crossfeed parameter, so these
-     * names are not in the libdlbdsservice.so table either. See [applyGameLatencyHal].
+     * names are not in the libdlbdsservice.so table either.
      */
     fun applySpatialAudio(
         context: Context,

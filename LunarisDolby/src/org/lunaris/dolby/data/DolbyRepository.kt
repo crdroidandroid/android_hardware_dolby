@@ -216,7 +216,32 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
             editor.apply()
             dolbyEffect.resetProfileSpecificSettings(profile)
         }
+        undoGameLatencyMode()
         defaultPrefs.edit().putInt(PREF_PROFILE_PREFS_VERSION, PROFILE_PREFS_VERSION).apply()
+    }
+
+    /**
+     * The removed game latency mode only turned the virtualizers of profile 3 off, and kept the
+     * values it had found. Give them back where it was still active.
+     */
+    private fun undoGameLatencyMode() {
+        if (defaultPrefs.getBoolean("game_latency_mode_active", false)) {
+            val editor = getProfilePrefs(3).edit()
+            mapOf(
+                "game_latency_prev_hp_virt" to DolbyConstants.PREF_HP_VIRTUALIZER,
+                "game_latency_prev_spk_virt" to DolbyConstants.PREF_SPK_VIRTUALIZER
+            ).forEach { (old, key) ->
+                if (defaultPrefs.getBoolean(old, false)) editor.putBoolean(key, true)
+                else editor.remove(key)
+            }
+            editor.apply()
+        }
+        defaultPrefs.edit()
+            .remove("game_latency_mode")
+            .remove("game_latency_mode_active")
+            .remove("game_latency_prev_hp_virt")
+            .remove("game_latency_prev_spk_virt")
+            .apply()
     }
 
     /** The battery saver option turns the virtualizers off without touching the user's values. */

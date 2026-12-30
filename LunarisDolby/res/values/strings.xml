@@ -356,7 +356,6 @@
     <string name="media_type_video">Video</string>
     <string name="media_type_game">Game</string>
     <string name="media_type_speech">Speech / podcast</string>
-    <string name="game_latency_mode">Game latency mode</string>
     <string name="focus_mode_integration">Focus / DND integration</string>
     <string name="simple_ui_mode">Simple UI mode</string>
     <string name="amoled_theme">AMOLED black theme</string>

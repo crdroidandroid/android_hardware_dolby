@@ -356,7 +356,6 @@
     <string name="media_type_video">Video</string>
     <string name="media_type_game">Oyun</string>
     <string name="media_type_speech">Konuşma / podcast</string>
-    <string name="game_latency_mode">Oyun gecikme modu</string>
     <string name="focus_mode_integration">Odak / Rahatsız Etmeyin entegrasyonu</string>
     <string name="simple_ui_mode">Basit arayüz modu</string>
     <string name="amoled_theme">AMOLED siyah tema</string>

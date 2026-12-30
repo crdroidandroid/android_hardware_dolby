@@ -41,7 +41,6 @@ class DolbyEffectService : Service() {
     private val callCheckRunnable = object : Runnable {
         override fun run() {
             checkCallState()
-            DolbyAutomationCoordinator.applyGameLatencyMode(this@DolbyEffectService)
             DolbyAutomationCoordinator.enforceSafeListeningLimit(this@DolbyEffectService)
             handler.postDelayed(this, 2000L)
         }
@@ -148,7 +147,6 @@ class DolbyEffectService : Service() {
         promoteForeground()
         try {
             DolbyAutomationCoordinator.updateBatterySaverState(this)
-            DolbyAutomationCoordinator.applyGameLatencyMode(this)
             DolbyAutomationCoordinator.enforceSafeListeningLimit(this)
             val currentDevice = getCurrentOutputDevice()
             if (currentDevice != null) {

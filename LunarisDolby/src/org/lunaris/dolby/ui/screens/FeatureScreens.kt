@@ -258,11 +258,6 @@ fun AutomationSettingsScreen(navController: NavController) {
                 }
             }
             item {
-                PrefSwitch(stringResource(R.string.game_latency_mode), state.gameLatency) {
-                    viewModel.setGameLatency(it)
-                }
-            }
-            item {
                 PrefSwitch(stringResource(R.string.focus_mode_integration), state.focusMode) {
                     viewModel.setFocusMode(it)
                 }

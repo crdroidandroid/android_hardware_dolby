@@ -60,7 +60,6 @@ object DolbyConstants {
     const val PREF_MEDIA_PROFILE_GAME = "media_profile_game"
     const val PREF_MEDIA_PROFILE_SPEECH = "media_profile_speech"
     const val PREF_MEDIA_PACKAGE_OVERRIDES = "media_package_overrides"
-    const val PREF_GAME_LATENCY_MODE = "game_latency_mode"
     const val PREF_FOCUS_MODE_INTEGRATION = "focus_mode_integration"
     const val PREF_FOCUS_PROFILE_ID = "focus_profile_id"
     const val PREF_FOCUS_PREVIOUS_PROFILE = "focus_previous_profile"
