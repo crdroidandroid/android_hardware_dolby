@@ -172,6 +172,9 @@ class DolbyViewModel(application: Application) : AndroidViewModel(application) {
             try {
                 ProfileChangeHistoryManager(getApplication()).saveUndoProfile(repository.getCurrentProfile())
                 repository.setCurrentProfile(profile)
+                // currentProfile only reports changes it knows of, so it stays quiet when
+                // the page opened on another profile than its start value.
+                loadSettings()
                 ProfileChangeHistoryManager(getApplication()).recordChange(
                     profile,
                     ProfileChangeSource.MANUAL,
