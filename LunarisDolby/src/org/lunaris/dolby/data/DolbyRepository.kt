@@ -874,13 +874,16 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
     fun importFullBackup(jsonString: String) =
         customDolbyPresetStore.importFullBackup(jsonString)
 
+    /** Back to the factory tuning. Global options, such as the high-pass filter, stay. */
     fun resetProfile(profile: Int) {
         if (isReleased) return
-        
+
         try {
             checkEffect()
-            dolbyEffect.resetProfileSpecificSettings(profile)
-            context.deleteSharedPreferences("profile_$profile")
+            // Not deleteSharedPreferences(): a write that is still pending brings the file back,
+            // and whoever already holds the preferences goes on with the old values.
+            getProfilePrefs(profile).edit().clear().apply()
+            reapplyProfileFromFactory(profile)
         } catch (e: Exception) {
             DolbyConstants.dlog(TAG, "Error resetting profile: ${e.message}")
         }
@@ -888,12 +891,10 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
 
     fun resetAllProfiles() {
         if (isReleased) return
-        
+
         try {
             checkEffect()
-            context.resources.getStringArray(R.array.dolby_profile_values)
-                .map { it.toInt() }
-                .forEach { resetProfile(it) }
+            profileIds().forEach { resetProfile(it) }
             setCurrentProfile(0)
         } catch (e: Exception) {
             DolbyConstants.dlog(TAG, "Error resetting all profiles: ${e.message}")

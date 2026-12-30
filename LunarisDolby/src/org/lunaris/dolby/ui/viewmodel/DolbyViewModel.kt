@@ -315,6 +315,17 @@ class DolbyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun resetCurrentProfile() {
+        viewModelScope.launch {
+            try {
+                repository.resetProfile(repository.getCurrentProfile())
+                loadSettings()
+            } catch (e: Exception) {
+                reportSettingFailure("resetting the profile", e)
+            }
+        }
+    }
+
     fun resetAllProfiles() {
         viewModelScope.launch {
             try {
