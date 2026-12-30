@@ -79,7 +79,6 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
     
     private var isReleased = false
     
-    private var isBypassActive = false
 
     private fun checkEffect() {
         if (isReleased) {
@@ -272,7 +271,8 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
         try {
             checkEffect()
             val enabled = defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false)
-            dolbyEffect.dsOn = enabled
+            // A bypass, for example during a call, ends with setDolbyBypass(false) only.
+            dolbyEffect.dsOn = enabled && !isBypassActive
             if (enabled) {
                 cleanUpOldDefaultsIfNeeded()
                 restoreSavedProfileIfNeeded()
@@ -283,6 +283,51 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
             // while widget/QS (which catch effect errors) still appear to work.
             DolbyConstants.elog(TAG, "Failed to apply saved state: ${e.message}", e)
         }
+    }
+
+    /**
+     * True when the engine still has what [applySavedState] has set. It starts from the factory
+     * tuning again when the audio server or the Dolby service has been restarted.
+     */
+    fun isSavedStateActive(): Boolean {
+        if (isReleased) return true
+        return try {
+            val effect = synchronized(EFFECT_LOCK) { getOrCreateDolbyEffect() }
+            if (!effect.hasControl()) return false
+            val enabled = defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false)
+            if (effect.dsOn != (enabled && !isBypassActive)) return false
+            if (!enabled) return true
+            val profile = readSavedProfile() ?: return true
+            effect.profile == profile && hasUserSettings(effect, profile)
+        } catch (e: Exception) {
+            DolbyConstants.dlog(TAG, "Failed to read the engine state: ${e.message}")
+            false
+        }
+    }
+
+    private fun hasUserSettings(effect: DolbyAudioEffect, profile: Int): Boolean {
+        val prefs = getProfilePrefs(profile)
+        val suspended = areVirtualizersSuspended()
+        val expected = buildMap {
+            prefs.getString(DolbyConstants.PREF_IEQ, null)?.toIntOrNull()?.let {
+                put(DsParam.IEQ_PRESET, it)
+            }
+            USER_SWITCHES.forEach { (param, key) ->
+                if (prefs.contains(key)) put(param, if (prefs.getBoolean(key, false)) 1 else 0)
+            }
+            if (prefs.contains(DolbyConstants.PREF_DIALOGUE_AMOUNT)) {
+                put(
+                    DsParam.DIALOGUE_ENHANCER_AMOUNT,
+                    prefs.getInt(DolbyConstants.PREF_DIALOGUE_AMOUNT, 0)
+                )
+            }
+            if (suspended) {
+                put(DsParam.HEADPHONE_VIRTUALIZER, 0)
+                put(DsParam.SPEAKER_VIRTUALIZER, 0)
+            }
+        }
+        return expected.all { (param, value) -> effect.getDapParameterInt(param, profile) == value } &&
+            audioTuning.isGeqActive(profile)
     }
 
     /** The user's own values of [profile]. Untouched settings are not in it. */
@@ -342,6 +387,9 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
         }
     }
 
+    /** The user's choice, which stays the same while a call bypasses Dolby. */
+    fun isEnabledByUser(): Boolean = defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false)
+
     fun setDolbyEnabled(enabled: Boolean) {
         if (isReleased) return
         
@@ -381,7 +429,10 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
     fun getCurrentProfile(): Int {
         return try {
             checkEffect()
-            restoreSavedProfileIfNeeded()
+            val saved = readSavedProfile()
+            if (saved != null && dolbyEffect.profile != saved) {
+                restoreSavedProfileIfNeeded()
+            }
             dolbyEffect.profile
         } catch (e: Exception) {
             DolbyConstants.dlog(TAG, "Error getting current profile: ${e.message}")
@@ -1102,6 +1153,17 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
         private const val PREF_VIRTUALIZERS_SUSPENDED = "virtualizers_suspended"
         private const val PREF_BASS_ENABLED_BY_LEVEL = "dolby_bass_enabled_by_level"
         private const val OLD_DEFAULT_WIDENING = 32
+
+        // The engine is shared by all repositories, so its bypass is too.
+        @Volatile
+        private var isBypassActive = false
+
+        private val USER_SWITCHES = mapOf(
+            DsParam.HEADPHONE_VIRTUALIZER to DolbyConstants.PREF_HP_VIRTUALIZER,
+            DsParam.SPEAKER_VIRTUALIZER to DolbyConstants.PREF_SPK_VIRTUALIZER,
+            DsParam.DIALOGUE_ENHANCER_ENABLE to DolbyConstants.PREF_DIALOGUE,
+            DsParam.BASS_ENHANCER_ENABLE to DolbyConstants.PREF_BASS
+        )
 
         private const val BASS_GAIN_MULTIPLIER = 1.4f
         private const val MID_GAIN_MULTIPLIER = 1.3f

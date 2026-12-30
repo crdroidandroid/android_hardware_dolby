@@ -71,7 +71,7 @@ class DeviceStateManager(private val context: Context) {
         val profile = repository.getCurrentProfile()
         getDevicePrefs(deviceKey).edit()
             .putInt(KEY_VERSION, SNAPSHOT_VERSION)
-            .putBoolean(KEY_DOLBY_ENABLED, repository.getDolbyEnabled())
+            .putBoolean(KEY_DOLBY_ENABLED, repository.isEnabledByUser())
             .putInt(KEY_PROFILE, profile)
             .putString(KEY_SETTINGS, repository.exportProfileSettings(profile).toString())
             .apply()

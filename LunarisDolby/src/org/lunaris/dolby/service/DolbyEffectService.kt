@@ -6,8 +6,10 @@
 package org.lunaris.dolby.service
 
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
@@ -38,12 +40,16 @@ class DolbyEffectService : Service() {
     private lateinit var deviceStateManager: DeviceStateManager
     private var previousActiveDevice: AudioDeviceInfo? = null
     private var wasInCall = false
-    private val callCheckRunnable = object : Runnable {
-        override fun run() {
-            checkCallState()
-            DolbyAutomationCoordinator.enforceSafeListeningLimit(this@DolbyEffectService)
-            handler.postDelayed(this, 2000L)
+    private val modeListener = AudioManager.OnModeChangedListener { checkCallState() }
+
+    private val volumeReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            DolbyAutomationCoordinator.enforceSafeListeningLimit(context)
         }
+    }
+    private var isVolumeReceiverRegistered = false
+    private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == DolbyConstants.PREF_SAFE_LISTENING_LIMIT) updateVolumeReceiver()
     }
 
     private val audioDeviceCallback = object : AudioDeviceCallback() {
@@ -67,8 +73,9 @@ class DolbyEffectService : Service() {
 
     private val playbackCallback = object : AudioManager.AudioPlaybackCallback() {
         override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>?) {
-            val isActive = configs?.any { it.isActive } == true
-            if (isActive) {
+            // This is called for every start, pause and stop of every player.
+            if (configs?.any { it.isActive } == true && !repository.isSavedStateActive()) {
+                Log.i(TAG, "The engine lost the settings, applying them again")
                 repository.applySavedState()
             }
         }
@@ -164,11 +171,28 @@ class DolbyEffectService : Service() {
 
             audioManager.registerAudioDeviceCallback(audioDeviceCallback, handler)
             audioManager.registerAudioPlaybackCallback(playbackCallback, handler)
-            handler.post(callCheckRunnable)
+            audioManager.addOnModeChangedListener(mainExecutor, modeListener)
+            checkCallState()
+            dolbyPrefs.registerOnSharedPreferenceChangeListener(prefsListener)
+            updateVolumeReceiver()
             Log.d(TAG, "Dolby effect service created")
         } catch (e: Exception) {
             Log.e(TAG, "Dolby effect service init failed after foreground promote", e)
         }
+    }
+
+    /** The volume only matters while a safe listening limit is set. */
+    private fun updateVolumeReceiver() {
+        val needed = dolbyPrefs.getInt(DolbyConstants.PREF_SAFE_LISTENING_LIMIT, 0) > 0
+        if (needed == isVolumeReceiverRegistered) return
+        if (needed) {
+            registerReceiver(
+                volumeReceiver, IntentFilter(VOLUME_CHANGED_ACTION), Context.RECEIVER_NOT_EXPORTED
+            )
+        } else {
+            unregisterReceiver(volumeReceiver)
+        }
+        isVolumeReceiverRegistered = needed
     }
 
     private fun isInCall(): Boolean =
@@ -258,7 +282,12 @@ class DolbyEffectService : Service() {
 
     override fun onDestroy() {
         stopForeground(STOP_FOREGROUND_REMOVE)
-        handler.removeCallbacks(callCheckRunnable)
+        audioManager.removeOnModeChangedListener(modeListener)
+        dolbyPrefs.unregisterOnSharedPreferenceChangeListener(prefsListener)
+        if (isVolumeReceiverRegistered) {
+            unregisterReceiver(volumeReceiver)
+            isVolumeReceiverRegistered = false
+        }
         if (isDeviceStateMemoryEnabled) {
             previousActiveDevice?.let { device ->
                 val key = deviceStateManager.deviceKey(device)
@@ -277,6 +306,9 @@ class DolbyEffectService : Service() {
 
     companion object {
         private const val TAG = "DolbyEffectService"
+
+        // AudioManager.VOLUME_CHANGED_ACTION, which is hidden
+        private const val VOLUME_CHANGED_ACTION = "android.media.VOLUME_CHANGED_ACTION"
 
         fun start(context: Context) {
             val intent = Intent(context, DolbyEffectService::class.java)

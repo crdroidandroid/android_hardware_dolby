@@ -57,14 +57,21 @@ internal class AudioTuningController(
             audioEngine.preferences().isHighPassEnabled()
     }
 
+    private fun geqForHardware(profile: Int): IntArray = audioEngine.processGeqForHardware(
+        getRawGeqArray(profile), profile, getOutputBoostOffset(profile)
+    )
+
+    /** True when the engine has the graphic EQ gains that belong to [profile]. */
+    fun isGeqActive(profile: Int): Boolean = !isGeqInUse(profile) ||
+        dolbyEffectProvider().getDapParameter(DsParam.GEQ_BAND_GAINS, profile)
+            .contentEquals(geqForHardware(profile))
+
     fun pushGeqToHardware(profile: Int) {
         if (isReleased()) return
         try {
             checkEffect()
-            val raw = getRawGeqArray(profile)
-            val offset = getOutputBoostOffset(profile)
-            val applied = audioEngine.processGeqForHardware(raw, profile, offset)
-            dolbyEffectProvider().setDapParameter(DsParam.GEQ_BAND_GAINS, applied, profile)
+            dolbyEffectProvider()
+                .setDapParameter(DsParam.GEQ_BAND_GAINS, geqForHardware(profile), profile)
             val prefs = profilePrefs(profile)
             if (!prefs.getBoolean(PREF_GEQ_WRITTEN, false)) {
                 prefs.edit().putBoolean(PREF_GEQ_WRITTEN, true).apply()
