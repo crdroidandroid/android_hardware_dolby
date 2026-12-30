@@ -1,0 +1,46 @@
+diff --git a/services/audioflinger/Effects.cpp b/services/audioflinger/Effects.cpp
+index 727bd4f..217c894 100644
+--- a/services/audioflinger/Effects.cpp
++++ b/services/audioflinger/Effects.cpp
+@@ -1523,6 +1523,31 @@ status_t EffectModule::setAudioSource(audio_source_t source)
+     return status;
+ }
+ 
++// Dolby Audio Processing. The engine listens to the volume of the output it runs on (and bypasses
++// itself while that volume is close to zero), but it only knows the output it was created on.
++static constexpr effect_uuid_t kDolbyDapUuid = {
++        0x9d4921da, 0x8225, 0x4f29, 0xaefa, {0x39, 0x53, 0x7a, 0x04, 0xbc, 0xaa}};
++static constexpr uint32_t kDolbyDapParamIoHandle = 20;
++
++// Tell the Dolby engine which output it is attached to, as the stock audio server does.
++static void setDolbyDapIoHandle(const sp<EffectHalInterface>& effect, audio_io_handle_t io)
++{
++    struct {
++        int32_t status;
++        uint32_t psize;
++        uint32_t vsize;
++        uint32_t param;
++        int32_t value;
++    } cmd = {NO_ERROR, sizeof(cmd.param), sizeof(cmd.value), kDolbyDapParamIoHandle, io};
++    static_assert(offsetof(decltype(cmd), param) == offsetof(effect_param_t, data));
++
++    status_t reply = NO_ERROR;
++    uint32_t replySize = sizeof(reply);
++    const status_t status = effect->command(EFFECT_CMD_SET_PARAM, sizeof(cmd), &cmd,
++                                            &replySize, &reply);
++    ALOGI("%s io %d status %d reply %d", __func__, io, status, reply);
++}
++
+ status_t EffectModule::setOffloaded_l(bool offloaded, audio_io_handle_t io)
+ {
+     audio_utils::lock_guard _l(mutex());
+@@ -1530,6 +1555,9 @@ status_t EffectModule::setOffloaded_l(bool offloaded, audio_io_handle_t io)
+         return mStatus;
+     }
+     status_t status = NO_ERROR;
++    if (memcmp(&mDescriptor.uuid, &kDolbyDapUuid, sizeof(effect_uuid_t)) == 0) {
++        setDolbyDapIoHandle(mEffectInterface, io);
++    }
+     if ((mDescriptor.flags & EFFECT_FLAG_OFFLOAD_SUPPORTED) != 0) {
+         status_t cmdStatus;
+         uint32_t size = sizeof(status_t);
