@@ -12,6 +12,7 @@ import android.media.AudioManager
 
 import org.json.JSONObject
 import org.lunaris.dolby.DolbyConstants
+import org.lunaris.dolby.R
 import org.lunaris.dolby.domain.models.DeviceSnapshotSummary
 
 class DeviceStateManager(private val context: Context) {
@@ -49,17 +50,17 @@ class DeviceStateManager(private val context: Context) {
     fun deviceDisplayName(device: AudioDeviceInfo): String {
         val productName = device.productName?.toString()?.takeIf { it.isNotBlank() }
         return when (device.type) {
-            AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> "Phone Speaker"
+            AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> context.getString(R.string.audio_output_speaker)
             AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
-            AudioDeviceInfo.TYPE_WIRED_HEADSET -> productName ?: "Wired Headphones"
+            AudioDeviceInfo.TYPE_WIRED_HEADSET -> productName ?: context.getString(R.string.audio_output_wired)
             AudioDeviceInfo.TYPE_USB_HEADSET,
-            AudioDeviceInfo.TYPE_USB_DEVICE -> productName ?: "USB Audio"
+            AudioDeviceInfo.TYPE_USB_DEVICE -> productName ?: context.getString(R.string.audio_output_usb)
             AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
             AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
             AudioDeviceInfo.TYPE_BLE_HEADSET,
             AudioDeviceInfo.TYPE_BLE_SPEAKER,
-            AudioDeviceInfo.TYPE_BLE_BROADCAST -> productName ?: "Bluetooth Device"
-            else -> productName ?: "Audio Device"
+            AudioDeviceInfo.TYPE_BLE_BROADCAST -> productName ?: context.getString(R.string.audio_output_bluetooth)
+            else -> productName ?: context.getString(R.string.audio_output_unknown)
         }
     }
 
@@ -157,14 +158,14 @@ class DeviceStateManager(private val context: Context) {
 
     fun deviceKeyToDisplayName(deviceKey: String): String {
         return when (deviceKey) {
-            "builtin_speaker" -> "Phone Speaker"
-            "wired_headphones" -> "Wired Headphones"
+            "builtin_speaker" -> context.getString(R.string.audio_output_speaker)
+            "wired_headphones" -> context.getString(R.string.audio_output_wired)
             else -> when {
                 deviceKey.startsWith("bt_") -> {
                     val address = deviceKey.removePrefix("bt_").replace("_", ":")
                     findDeviceNameByAddress(address) ?: "Bluetooth ($address)"
                 }
-                deviceKey.startsWith("device_type_") -> "Audio Device"
+                deviceKey.startsWith("device_type_") -> context.getString(R.string.audio_output_unknown)
                 else -> deviceKey
             }
         }

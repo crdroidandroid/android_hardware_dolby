@@ -18,7 +18,6 @@
     <string name="dolby_max">Max</string>
     <string name="dolby_unknown">Unknown</string>
     <string name="dolby_on_with_profile">On (%1$s)</string>
-    <string name="dolby_category_settings">Audio tuning</string>
     <string name="dolby_category_adv_settings">Advanced settings</string>
     <string name="dolby_adv_settings_footer">Choose a different profile to show advanced settings.</string>
     <string name="dolby_bass_enhancer">Bass enhancer</string>
@@ -80,11 +79,9 @@
     <string name="dolby_preset_vocal">Vocal Booster</string>
     <string name="dolby_preset_custom">Custom</string>
     <string name="equalizer">Equalizer</string>
-    <string name="advanced">Advanced</string>
     <string name="home">Home</string>
 
     <!-- Dolby equalizer UI -->
-    <string name="dolby_geq_slider_label_gain">Gain</string>
     <string name="dolby_geq_preset">Preset</string>
     <string name="dolby_geq_preset_name">Preset name</string>
     <string name="dolby_geq_new_preset">New preset</string>
@@ -95,20 +92,11 @@
     <string name="dolby_geq_reset_gains_prompt">Do you want to reset this preset to defaults?</string>
     <string name="dolby_geq_preset_name_exists">Preset name already exists!</string>
     <string name="dolby_geq_preset_name_too_long">Preset name is too long!</string>
-    <string name="band_mode_mismatch">Band Mode Mismatch</string>
-    <string name="interactive_frequency_response">Interactive Frequency Response</string>
-    <string name="interactive_frequency_response_summary">Drag the control points to adjust gain (±15 dB)</string>
-    <string name="frequency_response">Frequency Response</string>
-    <string name="frequency_response_ro">Frequency Response (Read-only)</string>
-    <string name="frequency_response_ro_summary">Read-only view • Band mode mismatch</string>
-    <string name="locked">Locked</string>
     <string name="band_configuration">Band Configuration</string>
     <string name="choose_equalizer_precision">Choose equalizer precision: more bands = finer control</string>
-    <string name="dolby_geq_view">Equalizer View</string>
     <string name="dolby_geq_view_curve">Curve</string>
     <string name="dolby_geq_view_sliders">Sliders</string>
     <string name="dolby_geq_b_bands">Bands</string>
-    <string name="dolby_geq_l_bands">bands</string>
 
     <!-- Dolby intelligent EQ -->
     <string name="dolby_ieq">Intelligent equalizer</string>
@@ -124,7 +112,6 @@
     <string name="app_profiles_loading">Loading apps...</string>
     <string name="app_profiles_clear_all">Clear All App Profiles</string>
     <string name="app_profiles_clear_all_message">This will remove all per-app profile assignments. Apps will use the default profile.</string>
-    <string name="app_profiles_manage">Manage App Profiles</string>
     <string name="app_profiles_default">Default</string>
     <string name="app_profiles_assigned">Assigned: %1$s</string>
     <string name="app_profiles_headphone_only">Headphone/BT only mode</string>
@@ -156,9 +143,7 @@
     <!-- Notification Access -->
     <string name="notification_access_required">Notification Access Required</string>
     <string name="notification_access_required_desc">Enable notification access to keep Dolby Atmos running in the background and allow automatic profile switching.</string>
-    <string name="enable_notification_access">Enable Notification Access</string>
     <string name="enable_notification_access_desc">Enable notification access to keep Dolby Atmos running in the background and allow automatic profile switching.</string>
-    <string name="notification_access_permission_details">This permission allows Dolby Atmos to:\n\n• Run continuously in the background\n• Automatically switch audio profiles\n• Monitor foreground apps\n\nYour notifications will not be read or modified.</string>
     <string name="open_settings">Open Settings</string>
     <string name="cancel">Cancel</string>
 
@@ -170,9 +155,6 @@
     <string name="import_batch">Batch</string>
     <string name="import_from_clipboard">From Clipboard</string>
     <string name="your_custom_presets">Your Custom Presets</string>
-    <string name="processing">Processing...</string>
-    <string name="batch_export">Batch Export</string>
-    <string name="batch_export_description">Export all %1$s custom presets to a single file?</string>
     <string name="export_all">Export All</string>
 
     <!-- Dolby mid enhancer -->
@@ -190,7 +172,6 @@
     <string name="device_state_memory_section_title">Audio Device Memory</string>
 
     <!-- Active audio output -->
-    <string name="audio_output_active_device">Active audio output</string>
     <string name="audio_output_speaker">Speaker</string>
     <string name="audio_output_wired">Wired headphones</string>
     <string name="audio_output_bluetooth">Bluetooth</string>
@@ -198,12 +179,11 @@
     <string name="audio_output_unknown">Audio device</string>
 
     <!-- Device memory management -->
-    <string name="device_memory_manage">Manage saved devices</string>
     <string name="device_memory_manage_title">Saved audio devices</string>
     <string name="device_memory_manage_desc">Dolby settings saved for each audio device you have used. You can restore or delete them here.</string>
     <string name="device_memory_empty">No saved devices yet</string>
     <string name="device_memory_empty_desc">Connect headphones or speakers with per-device memory enabled to save settings automatically.</string>
-    <string name="device_memory_disabled_hint">Per-device memory is disabled. Enable it on the home screen to start saving settings per device.</string>
+    <string name="device_memory_disabled_hint">Turn on the switch above to save the settings of each device.</string>
     <string name="device_memory_current_device">Currently connected</string>
     <string name="device_memory_snapshot_summary">Profile: %1$s · Dolby: %2$s</string>
     <string name="device_memory_restore_now">Restore settings</string>
@@ -281,7 +261,6 @@
     <string name="preset_share_generate">Show share code</string>
     <string name="preset_share_import">Import share code</string>
     <string name="preset_share_copy">Copy code</string>
-    <string name="preset_share_copied">Share code copied</string>
     <string name="preset_share_import_hint">Paste LDOLBY1:… code here</string>
     <string name="preset_share_import_success">Preset imported from share code</string>
     <string name="preset_share_import_failed">Invalid share code: %1$s</string>
@@ -289,20 +268,17 @@
 
     <!-- Hybrid profile priority -->
     <string name="profile_priority_title">Profile priority</string>
-    <string name="profile_priority_desc">When both per-app and per-device memory are enabled, choose which takes precedence.</string>
     <string name="profile_priority_device">Device memory first</string>
     <string name="profile_priority_app">Per-app profiles first</string>
     <string name="hybrid_both_enabled_info">Both features are active. Priority determines which applies on device or app changes.</string>
 
     <!-- Audio tuning / loudness -->
-    <string name="audio_tuning_title">Loudness &amp; output tuning</string>
     <string name="output_boost_title">Output boost</string>
     <string name="output_boost_summary">Global gain applied on top of EQ. Set to 0 or turn off to disable. Can reduce below 0 dB.</string>
     <string name="output_boost_value">%1$.1f dB</string>
     <string name="virtual_bass_title">Virtual bass</string>
     <string name="virtual_bass_summary">DAX virtual bass processing for deeper low-end on small drivers</string>
     <string name="graphic_eq_enable_title">Graphic equalizer processing</string>
-    <string name="graphic_eq_enable_summary">Master switch for the 20-band equalizer stage. Turn off to bypass all band gains instantly</string>
     <string name="hp_virt_mode_title">HP virtualizer mode</string>
     <string name="hp_virt_angle_title">HP virtualizer L/R angle</string>
     <string name="hp_virt_start_band_title">HP virtualizer start band</string>
@@ -318,9 +294,6 @@
     <string name="credits_thanks">Thank you to all contributors who made this project possible!</string>
     <string name="credits_view_github">View on GitHub</string>
     <string name="credits_github_repo_name">crdroidandroid/android_hardware_nothing</string>
-    <string name="credits_main_contributors">Main Contributors</string>
-    <string name="credits_all_contributors">And all other contributors</string>
-    <string name="credits_github_list">Check the GitHub repository for the complete list</string>
     <string name="credits_contributor_myselly">Turkish localization, loudness tuning &amp; feature expansion</string>
     <string name="close">Close</string>
 
@@ -359,14 +332,12 @@
     <string name="focus_mode_integration">Focus / DND integration</string>
     <string name="simple_ui_mode">Simple UI mode</string>
     <string name="amoled_theme">AMOLED black theme</string>
-    <string name="safe_listening_limit">Safe listening volume cap (%)</string>
     <string name="ui_settings_title">Appearance</string>
     <string name="bt_rules_title">Bluetooth device profiles</string>
     <string name="bt_rules_desc">Auto-switch profile when a paired device connects</string>
     <string name="bt_rules_add_current">Add connected device</string>
     <string name="bt_rules_add_paired">Add paired device</string>
     <string name="bt_rules_pick_device">Choose Bluetooth device</string>
-    <string name="bt_rules_device_label">Device</string>
     <string name="bt_rules_connected_device">Connected Bluetooth device</string>
     <string name="bt_rules_empty">No Bluetooth rules yet. Pair a device and tap + to add a rule.</string>
     <string name="profile_history_title">Profile history</string>
@@ -375,7 +346,7 @@
     <string name="calibration_title">Audio calibration</string>
     <string name="calibration_desc">Live spectrum view while tuning your listening environment</string>
     <string name="calibration_hint">Play reference audio and watch the spectrum. Adjust EQ on the Equalizer tab.</string>
-    <string name="scheduled_profiles_days_label">Days (empty = every day)</string>
+    <string name="scheduled_profiles_days_label">Days (none selected = every day)</string>
     <string name="scheduled_profiles_days">Days: %1$s</string>
     <string name="scheduled_profiles_priority">Priority: %1$d</string>
     <string name="widget_desc">Quick Dolby toggle, profile cycle, and sleep timer</string>
@@ -385,7 +356,6 @@
     <string name="widget_sleep_cancel">Cancel sleep</string>
     <string name="widget_sleep_remaining">Sleep %1$dm</string>
     <string name="widget_sleep_duration_setting">Widget sleep duration</string>
-    <string name="widget_sleep_duration_desc">How long the home-screen widget sleep timer runs when started</string>
     <string name="shortcut_toggle">Toggle Dolby</string>
     <string name="shortcut_equalizer">Equalizer</string>
     <string name="shortcut_automation">Automation</string>
@@ -395,18 +365,14 @@
     <string name="power_user_audio_title">Audio engine</string>
     <string name="power_user_audio_desc">Configure loudness, spatial audio, and visual options. Each feature can be turned off.</string>
     <string name="eq_limits_section">EQ range</string>
-    <string name="extended_eq_enabled">Extended EQ range</string>
-    <string name="eq_range_label">Maximum EQ gain</string>
     <string name="eq_range_standard">Standard (±15 dB)</string>
     <string name="eq_range_extended">Extended (±24 dB)</string>
     <string name="eq_range_extreme">Extreme (±30 dB)</string>
     <string name="output_boost_section">Output boost</string>
     <string name="extended_output_boost_enabled">Extended output boost (up to +15 dB)</string>
     <string name="output_boost_max_label">Max output boost: %1$.1f dB</string>
-    <string name="processing_section">Processing</string>
     <string name="headroom_warning_enabled">Headroom warnings</string>
     <string name="high_pass_enabled">High-pass filter</string>
-    <string name="high_pass_hz_label">Cut below %1$d Hz</string>
     <string name="loudness_presets_section">Loudness presets</string>
     <string name="loudness_presets_enabled">Show loudness presets</string>
     <string name="loudness_flat">Flat</string>
@@ -425,15 +391,13 @@
     <string name="headroom_output_boost">Output boost</string>
     <string name="headroom_remaining">Remaining</string>
     <string name="headroom_over_limit">Total gain exceeds safe headroom — distortion possible</string>
-    <string name="loudness_stack_title">Loudness stack</string>
     <string name="exact_alarm_required">Exact alarms required</string>
     <string name="exact_alarm_required_desc">Scheduled profiles need exact alarm permission for reliable switching.</string>
     <string name="exact_alarm_open_settings">Allow exact alarms</string>
-    <string name="hub_tools_title">Tools</string>
     <string name="hub_tools_desc">Presets, schedules, automation, and history</string>
     <string name="media_package_overrides_title">App package overrides</string>
     <string name="media_package_add">Add override</string>
-    <string name="media_package_hint">Package name (e.g. com.spotify.music)</string>
+    <string name="media_package_hint">Search apps or type a package name</string>
     <string name="bt_rules_pick_profile">Choose profile for this device</string>
     <string name="eq_share_code">Share code</string>
     <string name="eq_share_copied">Share code copied</string>
@@ -445,6 +409,63 @@
     <string name="a11y_switch_on">On</string>
     <string name="a11y_switch_off">Off</string>
     <string name="a11y_delete">Delete</string>
-    <string name="a11y_add">Add</string>
     <string name="a11y_clear_history">Clear history</string>
+
+    <!-- Interface -->
+    <string name="action_reset">Reset</string>
+    <string name="refresh">Refresh</string>
+    <string name="clear">Clear</string>
+    <string name="duration">Duration</string>
+    <string name="every_day">Every day</string>
+    <string name="more_options">More options</string>
+    <string name="nav_sound">Sound</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_collapse">Collapse menu</string>
+    <string name="nav_expand">Expand menu</string>
+    <string name="home_off_title">Dolby is off</string>
+    <string name="sound_active">Active effects</string>
+    <string name="sound_none_active">No extra effects are on</string>
+    <string name="sound_tone_section">Tone</string>
+    <string name="sound_space_section">Space</string>
+    <string name="sound_level_section">Level</string>
+    <string name="reset_profile_title">Reset this profile?</string>
+    <string name="reset_profile_message">All sound settings of the %1$s profile go back to the tuning made for this device.</string>
+    <string name="high_pass_summary">Cuts the lowest tones that small speakers cannot play</string>
+    <string name="high_pass_frequency">Cut below</string>
+    <string name="eq_processing_summary">Turns your curve on or off without changing it</string>
+    <string name="eq_band_count">%1$d bands</string>
+    <string name="eq_hint_curve">Drag the curve to shape the sound</string>
+    <string name="eq_hint_sliders">Move a slider to change one band</string>
+    <string name="eq_mismatch">This preset was made for %1$s</string>
+    <string name="app_profiles_section_assigned">With a profile</string>
+    <string name="app_profiles_section_all">All apps</string>
+    <string name="app_profiles_show_toasts_desc">Shows a short message when the profile changes</string>
+    <string name="tool_app_profiles_desc">A profile of its own for each app</string>
+    <string name="tool_import_export_desc">Back up everything, or share a single preset</string>
+    <string name="auto_disable_on_call_desc">Turns Dolby off while you are on a call</string>
+    <string name="battery_saver_mode_desc">Pauses the virtualizers while battery saver is on</string>
+    <string name="focus_mode_integration_desc">Uses another profile while Do Not Disturb is on</string>
+    <string name="simple_ui_mode_desc">Hides the Sound page and its detailed controls</string>
+    <string name="amoled_theme_desc">Uses pure black in the dark theme</string>
+    <string name="safe_volume_title">Volume limit</string>
+    <string name="safe_volume_desc">Keeps the media volume below a limit you choose</string>
+    <string name="safe_volume_max">Highest volume</string>
+    <string name="bt_rules_none">No Bluetooth profiles yet</string>
+    <string name="bt_rules_delete_title">Delete this rule?</string>
+    <string name="bt_rules_delete_message">%1$s will no longer switch the profile.</string>
+    <string name="custom_presets_applied">Applied</string>
+    <string name="preset_copied">Preset copied</string>
+    <string name="presets_imported">%1$d of %2$d presets imported</string>
+    <string name="profile_history_clear_message">The list of profile changes will be deleted.</string>
+    <string name="schedule_start">Starts</string>
+    <string name="schedule_end">Ends</string>
+    <string name="schedule_priority">Priority</string>
+    <plurals name="tool_rules">
+        <item quantity="one">%1$d rule</item>
+        <item quantity="other">%1$d rules</item>
+    </plurals>
+    <plurals name="tool_saved">
+        <item quantity="one">%1$d saved</item>
+        <item quantity="other">%1$d saved</item>
+    </plurals>
 </resources>

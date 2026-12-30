@@ -18,7 +18,6 @@
     <string name="dolby_max">Maksymalny</string>
     <string name="dolby_unknown">Nieznany</string>
     <string name="dolby_on_with_profile">Włączone (%1$s)</string>
-    <string name="dolby_category_settings">Dostrajanie dźwięku</string>
     <string name="dolby_category_adv_settings">Ustawienia zaawansowane</string>
     <string name="dolby_adv_settings_footer">Wybierz inny profil, aby wyświetlić ustawienia zaawansowane.</string>
     <string name="dolby_bass_enhancer">Wzmocnienie basu</string>
@@ -79,11 +78,9 @@
     <string name="dolby_preset_vocal">Wzmocnienie wokalu</string>
     <string name="dolby_preset_custom">Niestandardowy</string>
     <string name="equalizer">Korektor</string>
-    <string name="advanced">Zaawansowane</string>
     <string name="home">Strona główna</string>
 
     <!-- Dolby equalizer UI -->
-    <string name="dolby_geq_slider_label_gain">Wzmocnienie</string>
     <string name="dolby_geq_preset">Preset</string>
     <string name="dolby_geq_preset_name">Nazwa presetu</string>
     <string name="dolby_geq_new_preset">Nowy preset</string>
@@ -94,9 +91,6 @@
     <string name="dolby_geq_reset_gains_prompt">Czy chcesz przywrócić domyślne ustawienia tego presetu?</string>
     <string name="dolby_geq_preset_name_exists">Nazwa presetu już istnieje!</string>
     <string name="dolby_geq_preset_name_too_long">Nazwa presetu jest za długa!</string>
-    <string name="band_mode_mismatch">Niezgodność trybu pasm</string>
-    <string name="frequency_response">Charakterystyka częstotliwościowa</string>
-    <string name="locked">Zablokowane</string>
     <string name="band_configuration">Konfiguracja pasm</string>
     <string name="choose_equalizer_precision">Wybierz precyzję korektora: więcej pasm = dokładniejsza kontrola</string>
 
@@ -114,7 +108,6 @@
     <string name="app_profiles_loading">Ładowanie aplikacji...</string>
     <string name="app_profiles_clear_all">Wyczyść wszystkie profile aplikacji</string>
     <string name="app_profiles_clear_all_message">Spowoduje to usunięcie wszystkich przypisań profili dla aplikacji. Aplikacje będą używać profilu domyślnego.</string>
-    <string name="app_profiles_manage">Zarządzaj profilami aplikacji</string>
     <string name="app_profiles_default">Domyślny</string>
     <string name="app_profiles_assigned">Przypisany: %1$s</string>
     <string name="app_profiles_headphone_only">Tylko tryb słuchawki/BT</string>
@@ -146,9 +139,7 @@
     <!-- Notification Access -->
     <string name="notification_access_required">Wymagany dostęp do powiadomień</string>
     <string name="notification_access_required_desc">Włącz dostęp do powiadomień, aby Dolby Atmos działał w tle i umożliwić automatyczne przełączanie profili.</string>
-    <string name="enable_notification_access">Włącz dostęp do powiadomień</string>
     <string name="enable_notification_access_desc">Włącz dostęp do powiadomień, aby Dolby Atmos działał w tle i umożliwić automatyczne przełączanie profili.</string>
-    <string name="notification_access_permission_details">To uprawnienie pozwala Dolby Atmos na:\n\n• Ciągłe działanie w tle\n• Automatyczne przełączanie profili dźwięku\n• Monitorowanie aplikacji na pierwszym planie\n\nTwoje powiadomienia nie będą odczytywane ani modyfikowane.</string>
     <string name="open_settings">Otwórz ustawienia</string>
     <string name="cancel">Anuluj</string>
 
@@ -160,9 +151,6 @@
     <string name="import_batch">Wsadowo</string>
     <string name="import_from_clipboard">Ze schowka</string>
     <string name="your_custom_presets">Twoje niestandardowe presety</string>
-    <string name="processing">Przetwarzanie...</string>
-    <string name="batch_export">Eksport wsadowy</string>
-    <string name="batch_export_description">Wyeksportować wszystkie %1$s niestandardowe presety do jednego pliku?</string>
     <string name="export_all">Eksportuj wszystkie</string>
 
     <!-- Dolby mid enhancer -->
@@ -171,12 +159,10 @@
     <string name="dolby_mid_enhancer_summary">Wzmacnia średnie częstotliwości dla wyraźniejszych wokali i instrumentów</string>
 
     <!-- Interim EN strings for recent features -->
-    <string name="device_memory_manage">Manage saved devices</string>
     <string name="device_memory_manage_title">Saved audio devices</string>
     <string name="device_memory_manage_desc">Dolby settings saved for each audio device you have used. You can restore or delete them here.</string>
     <string name="device_memory_empty">No saved devices yet</string>
     <string name="device_memory_empty_desc">Connect headphones or speakers with per-device memory enabled to save settings automatically.</string>
-    <string name="device_memory_disabled_hint">Per-device memory is disabled. Enable it on the home screen to start saving settings per device.</string>
     <string name="device_memory_current_device">Currently connected</string>
     <string name="device_memory_snapshot_summary">Profile: %1$s · Dolby: %2$s</string>
     <string name="device_memory_restore_now">Restore settings</string>
@@ -281,17 +267,14 @@
     <string name="headroom_output_boost">Output boost</string>
     <string name="headroom_remaining">Remaining</string>
     <string name="headroom_over_limit">Total gain exceeds safe headroom — distortion possible</string>
-    <string name="loudness_stack_title">Loudness stack</string>
     <string name="exact_alarm_required">Exact alarms required</string>
     <string name="exact_alarm_required_desc">Scheduled profiles need exact alarm permission for reliable switching.</string>
     <string name="exact_alarm_open_settings">Allow exact alarms</string>
-    <string name="hub_tools_title">Tools</string>
     <string name="hub_tools_desc">Presets, schedules, automation, and history</string>
 
     <!-- Interim English (locale parity) -->
     <string name="bt_rules_add_paired">Add paired device</string>
     <string name="bt_rules_pick_device">Choose Bluetooth device</string>
-    <string name="bt_rules_device_label">Device</string>
     <string name="bt_rules_connected_device">Connected Bluetooth device</string>
     <string name="bt_rules_pick_profile">Choose profile for this device</string>
     <string name="calibration_title">Audio calibration</string>
@@ -300,23 +283,18 @@
     <string name="widget_desc">Quick Dolby toggle, profile cycle, and sleep timer</string>
     <string name="widget_sleep_timer_mins">Sleep %1$dm</string>
     <string name="widget_sleep_duration_setting">Widget sleep duration</string>
-    <string name="widget_sleep_duration_desc">How long the home-screen widget sleep timer runs when started</string>
     <string name="shortcut_toggle">Toggle Dolby</string>
     <string name="shortcut_equalizer">Equalizer</string>
     <string name="shortcut_automation">Automation</string>
     <string name="shortcut_import">Import / export</string>
     <string name="eq_limits_section">EQ range</string>
-    <string name="extended_eq_enabled">Extended EQ range</string>
-    <string name="eq_range_label">Maximum EQ gain</string>
     <string name="eq_range_standard">Standard (±15 dB)</string>
     <string name="eq_range_extended">Extended (±24 dB)</string>
     <string name="eq_range_extreme">Extreme (±30 dB)</string>
     <string name="output_boost_section">Output boost</string>
     <string name="extended_output_boost_enabled">Extended output boost (up to +15 dB)</string>
     <string name="output_boost_max_label">Max output boost: %1$.1f dB</string>
-    <string name="processing_section">Processing</string>
     <string name="high_pass_enabled">High-pass filter</string>
-    <string name="high_pass_hz_label">Cut below %1$d Hz</string>
     <string name="spatial_section">Spatial</string>
     <string name="stereo_balance_enabled">Stereo balance</string>
     <string name="mono_mix_enabled">Mono mix</string>
@@ -336,8 +314,6 @@
     <string name="a11y_switch_on">On</string>
     <string name="a11y_switch_off">Off</string>
     <string name="a11y_delete">Delete</string>
-    <string name="a11y_add">Add</string>
     <string name="a11y_clear_history">Clear history</string>
 </resources>
-
 

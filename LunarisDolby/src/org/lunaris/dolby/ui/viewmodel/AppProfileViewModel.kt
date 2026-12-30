@@ -40,7 +40,10 @@ class AppProfileViewModel(application: Application) : AndroidViewModel(applicati
         
         viewModelScope.launch {
             try {
-                _uiState.value = AppProfileUiState.Loading
+                // Keep the list on screen while it is read again.
+                if (_uiState.value !is AppProfileUiState.Success) {
+                    _uiState.value = AppProfileUiState.Loading
+                }
                 val apps = appProfileManager.getInstalledApps()
                 val appsWithProfiles = appProfileManager.getAppsWithProfiles()
                 

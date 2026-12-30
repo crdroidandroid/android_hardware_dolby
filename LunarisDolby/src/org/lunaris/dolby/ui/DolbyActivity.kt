@@ -26,7 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import org.lunaris.dolby.DolbyConstants
-import org.lunaris.dolby.ui.screens.DolbyNavHost
+import org.lunaris.dolby.ui.screens.DolbyApp
 import org.lunaris.dolby.ui.theme.DolbyTheme
 import org.lunaris.dolby.ui.viewmodel.DolbyViewModel
 import org.lunaris.dolby.ui.viewmodel.EqualizerViewModel
@@ -118,7 +118,7 @@ class DolbyActivity : ComponentActivity() {
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.surface
                     ) {
-                        DolbyNavHost(
+                        DolbyApp(
                             dolbyViewModel = dolbyViewModel,
                             equalizerViewModel = equalizerViewModel,
                             startRoute = startRoute

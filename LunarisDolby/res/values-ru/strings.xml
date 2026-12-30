@@ -18,7 +18,6 @@
     <string name="dolby_max">Максимум</string>
     <string name="dolby_unknown">Неизвестно</string>
     <string name="dolby_on_with_profile">Вкл (%1$s)</string>
-    <string name="dolby_category_settings">Тонкая настройка</string>
     <string name="dolby_category_adv_settings">Дополнительные настройки</string>
     <string name="dolby_adv_settings_footer">Выберите другой профиль, чтобы открыть дополнительные настройки.</string>
     <string name="dolby_bass_enhancer">Усиление басов</string>
@@ -80,11 +79,9 @@
     <string name="dolby_preset_vocal">Фокус на вокале</string>
     <string name="dolby_preset_custom">Своя предустановка</string>
     <string name="equalizer">Эквалайзер</string>
-    <string name="advanced">Дополнительно</string>
     <string name="home">Главная</string>
 
     <!-- Dolby equalizer UI -->
-    <string name="dolby_geq_slider_label_gain">Усиление</string>
     <string name="dolby_geq_preset">Предустановка</string>
     <string name="dolby_geq_preset_name">Название предустановки</string>
     <string name="dolby_geq_new_preset">Новая предустановка</string>
@@ -95,20 +92,11 @@
     <string name="dolby_geq_reset_gains_prompt">Сбросить предустановку к значениям по умолчанию?</string>
     <string name="dolby_geq_preset_name_exists">Имя предустановки уже существует!</string>
     <string name="dolby_geq_preset_name_too_long">Слишком длинное имя предустановки!</string>
-    <string name="band_mode_mismatch">Несовпадение режима полос</string>
-    <string name="interactive_frequency_response">Интерактивная характеристика</string>
-    <string name="interactive_frequency_response_summary">Перетаскивайте точки, чтобы отрегулировать усиление (±15 dB)</string>
-    <string name="frequency_response">Частотная характеристика</string>
-    <string name="frequency_response_ro">Частотная характеристика (Только чтение)</string>
-    <string name="frequency_response_ro_summary">Только для чтения • Несовпадение режима полос</string>
-    <string name="locked">Заблокировано</string>
     <string name="band_configuration">Конфигурация полосы частот</string>
     <string name="choose_equalizer_precision">Выберите точность эквалайзера: больше полос — точнее настройка звучания</string>
-    <string name="dolby_geq_view">Вид эквалайзера</string>
     <string name="dolby_geq_view_curve">Кривая</string>
     <string name="dolby_geq_view_sliders">Движки</string>
     <string name="dolby_geq_b_bands">Полос</string>
-    <string name="dolby_geq_l_bands">полос</string>
 
     <!-- Dolby intelligent EQ -->
     <string name="dolby_ieq">Умный эквалайзер</string>
@@ -124,7 +112,6 @@
     <string name="app_profiles_loading">Загрузка…</string>
     <string name="app_profiles_clear_all">Очистить профили приложений</string>
     <string name="app_profiles_clear_all_message">Это приведет к удалению всех настроек профилей для приложений. Приложения будут использовать профиль по умолчанию.</string>
-    <string name="app_profiles_manage">Управление профилями приложений</string>
     <string name="app_profiles_default">По умолчанию</string>
     <string name="app_profiles_assigned">Назначен: %1$s</string>
     <string name="app_profiles_headphone_only">Только наушники/BT</string>
@@ -156,9 +143,7 @@
     <!-- Notification Access -->
     <string name="notification_access_required">Нужен доступ к уведомлениям</string>
     <string name="notification_access_required_desc">Разрешите доступ к уведомлениям для фоновой работы Dolby Atmos и автопереключения профилей.</string>
-    <string name="enable_notification_access">Разрешить доступ</string>
     <string name="enable_notification_access_desc">Нужно для фоновой работы и автопереключения профилей.</string>
-    <string name="notification_access_permission_details">Это разрешение позволяет Dolby Atmos:\n\n• Работать постоянно в фоновом режиме\n• Автоматически переключать аудиопрофили\n• Отслеживать активные приложения\n\nВаши уведомления не читаются и не изменяются.</string>
     <string name="open_settings">Открыть настройки</string>
     <string name="cancel">Отмена</string>
 
@@ -170,9 +155,6 @@
     <string name="import_batch">Пакетом</string>
     <string name="import_from_clipboard">Из буфера</string>
     <string name="your_custom_presets">Ваши предустановки</string>
-    <string name="processing">Обработка…</string>
-    <string name="batch_export">Пакетный экспорт</string>
-    <string name="batch_export_description">Экспортировать %1$s предустановок в один файл?</string>
     <string name="export_all">Экспортировать всё</string>
 
     <!-- Dolby mid enhancer -->
@@ -190,12 +172,10 @@
     <string name="device_state_memory_section_title">Ностройки аудиоустройств</string>
 
     <!-- Interim EN strings for recent features -->
-    <string name="device_memory_manage">Manage saved devices</string>
     <string name="device_memory_manage_title">Saved audio devices</string>
     <string name="device_memory_manage_desc">Dolby settings saved for each audio device you have used. You can restore or delete them here.</string>
     <string name="device_memory_empty">No saved devices yet</string>
     <string name="device_memory_empty_desc">Connect headphones or speakers with per-device memory enabled to save settings automatically.</string>
-    <string name="device_memory_disabled_hint">Per-device memory is disabled. Enable it on the home screen to start saving settings per device.</string>
     <string name="device_memory_current_device">Currently connected</string>
     <string name="device_memory_snapshot_summary">Profile: %1$s · Dolby: %2$s</string>
     <string name="device_memory_restore_now">Restore settings</string>
@@ -300,17 +280,14 @@
     <string name="headroom_output_boost">Output boost</string>
     <string name="headroom_remaining">Remaining</string>
     <string name="headroom_over_limit">Total gain exceeds safe headroom — distortion possible</string>
-    <string name="loudness_stack_title">Loudness stack</string>
     <string name="exact_alarm_required">Exact alarms required</string>
     <string name="exact_alarm_required_desc">Scheduled profiles need exact alarm permission for reliable switching.</string>
     <string name="exact_alarm_open_settings">Allow exact alarms</string>
-    <string name="hub_tools_title">Tools</string>
     <string name="hub_tools_desc">Presets, schedules, automation, and history</string>
 
     <!-- Interim English (locale parity) -->
     <string name="bt_rules_add_paired">Add paired device</string>
     <string name="bt_rules_pick_device">Choose Bluetooth device</string>
-    <string name="bt_rules_device_label">Device</string>
     <string name="bt_rules_connected_device">Connected Bluetooth device</string>
     <string name="bt_rules_pick_profile">Choose profile for this device</string>
     <string name="calibration_title">Audio calibration</string>
@@ -319,23 +296,18 @@
     <string name="widget_desc">Quick Dolby toggle, profile cycle, and sleep timer</string>
     <string name="widget_sleep_timer_mins">Sleep %1$dm</string>
     <string name="widget_sleep_duration_setting">Widget sleep duration</string>
-    <string name="widget_sleep_duration_desc">How long the home-screen widget sleep timer runs when started</string>
     <string name="shortcut_toggle">Toggle Dolby</string>
     <string name="shortcut_equalizer">Equalizer</string>
     <string name="shortcut_automation">Automation</string>
     <string name="shortcut_import">Import / export</string>
     <string name="eq_limits_section">EQ range</string>
-    <string name="extended_eq_enabled">Extended EQ range</string>
-    <string name="eq_range_label">Maximum EQ gain</string>
     <string name="eq_range_standard">Standard (±15 dB)</string>
     <string name="eq_range_extended">Extended (±24 dB)</string>
     <string name="eq_range_extreme">Extreme (±30 dB)</string>
     <string name="output_boost_section">Output boost</string>
     <string name="extended_output_boost_enabled">Extended output boost (up to +15 dB)</string>
     <string name="output_boost_max_label">Max output boost: %1$.1f dB</string>
-    <string name="processing_section">Processing</string>
     <string name="high_pass_enabled">High-pass filter</string>
-    <string name="high_pass_hz_label">Cut below %1$d Hz</string>
     <string name="spatial_section">Spatial</string>
     <string name="stereo_balance_enabled">Stereo balance</string>
     <string name="mono_mix_enabled">Mono mix</string>
@@ -355,7 +327,6 @@
     <string name="a11y_switch_on">On</string>
     <string name="a11y_switch_off">Off</string>
     <string name="a11y_delete">Delete</string>
-    <string name="a11y_add">Add</string>
     <string name="a11y_clear_history">Clear history</string>
 </resources>
 

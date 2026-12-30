@@ -18,7 +18,6 @@
     <string name="dolby_max">Maksimum</string>
     <string name="dolby_unknown">Bilinmiyor</string>
     <string name="dolby_on_with_profile">Açık (%1$s)</string>
-    <string name="dolby_category_settings">Ses ayarları</string>
     <string name="dolby_category_adv_settings">Gelişmiş ayarlar</string>
     <string name="dolby_adv_settings_footer">Gelişmiş ayarları görmek için farklı bir profil seçin.</string>
     <string name="dolby_bass_enhancer">Bas güçlendirici</string>
@@ -80,11 +79,9 @@
     <string name="dolby_preset_vocal">Vokal güçlendirme</string>
     <string name="dolby_preset_custom">Özel</string>
     <string name="equalizer">Ekolayzer</string>
-    <string name="advanced">Gelişmiş</string>
     <string name="home">Ana sayfa</string>
 
     <!-- Dolby equalizer UI -->
-    <string name="dolby_geq_slider_label_gain">Kazanç</string>
     <string name="dolby_geq_preset">Ön ayar</string>
     <string name="dolby_geq_preset_name">Ön ayar adı</string>
     <string name="dolby_geq_new_preset">Yeni ön ayar</string>
@@ -95,20 +92,11 @@
     <string name="dolby_geq_reset_gains_prompt">Bu ön ayarı varsayılan değerlere sıfırlamak istiyor musunuz?</string>
     <string name="dolby_geq_preset_name_exists">Bu isimde bir ön ayar zaten var!</string>
     <string name="dolby_geq_preset_name_too_long">Ön ayar adı çok uzun!</string>
-    <string name="band_mode_mismatch">Bant modu uyuşmazlığı</string>
-    <string name="interactive_frequency_response">Etkileşimli frekans tepkisi</string>
-    <string name="interactive_frequency_response_summary">Kazancı ayarlamak için kontrol noktalarını sürükleyin (±15 dB)</string>
-    <string name="frequency_response">Frekans tepkisi</string>
-    <string name="frequency_response_ro">Frekans tepkisi (salt okunur)</string>
-    <string name="frequency_response_ro_summary">Salt okunur görünüm · Bant modu uyuşmazlığı</string>
-    <string name="locked">Kilitli</string>
     <string name="band_configuration">Bant yapılandırması</string>
     <string name="choose_equalizer_precision">Ekolayzer hassasiyetini seçin: daha fazla bant = daha ince ayar</string>
-    <string name="dolby_geq_view">Ekolayzer görünümü</string>
     <string name="dolby_geq_view_curve">Eğri</string>
     <string name="dolby_geq_view_sliders">Kaydırıcılar</string>
     <string name="dolby_geq_b_bands">Bant</string>
-    <string name="dolby_geq_l_bands">bant</string>
 
     <!-- Dolby intelligent EQ -->
     <string name="dolby_ieq">Akıllı ekolayzer</string>
@@ -124,7 +112,6 @@
     <string name="app_profiles_loading">Uygulamalar yükleniyor…</string>
     <string name="app_profiles_clear_all">Tüm uygulama profillerini temizle</string>
     <string name="app_profiles_clear_all_message">Tüm uygulama profili atamaları kaldırılacak. Uygulamalar varsayılan profili kullanır.</string>
-    <string name="app_profiles_manage">Uygulama profillerini yönet</string>
     <string name="app_profiles_default">Varsayılan</string>
     <string name="app_profiles_assigned">Atanan: %1$s</string>
     <string name="app_profiles_headphone_only">Yalnızca kulaklık/Bluetooth modu</string>
@@ -156,9 +143,7 @@
     <!-- Notification Access -->
     <string name="notification_access_required">Bildirim erişimi gerekli</string>
     <string name="notification_access_required_desc">Dolby Atmos\'un arka planda çalışmaya devam etmesi ve profillerin otomatik değiştirilmesi için bildirim erişimini etkinleştirin.</string>
-    <string name="enable_notification_access">Bildirim erişimini etkinleştir</string>
     <string name="enable_notification_access_desc">Dolby Atmos\'un arka planda çalışmaya devam etmesi ve profillerin otomatik değiştirilmesi için bildirim erişimini etkinleştirin.</string>
-    <string name="notification_access_permission_details">Bu izin Dolby Atmos\'un şunları yapmasına olanak tanır:\n\n• Arka planda sürekli çalışması\n• Ses profillerini otomatik değiştirmesi\n• Ön plandaki uygulamaları izlemesi\n\nBildirimleriniz okunmaz veya değiştirilmez.</string>
     <string name="open_settings">Ayarları aç</string>
     <string name="cancel">İptal</string>
 
@@ -170,9 +155,6 @@
     <string name="import_batch">Toplu</string>
     <string name="import_from_clipboard">Panodan</string>
     <string name="your_custom_presets">Özel ön ayarlarınız</string>
-    <string name="processing">İşleniyor…</string>
-    <string name="batch_export">Toplu dışa aktarma</string>
-    <string name="batch_export_description">Tüm %1$s özel ön ayar tek bir dosyaya dışa aktarılsın mı?</string>
     <string name="export_all">Tümünü dışa aktar</string>
 
     <!-- Dolby mid enhancer -->
@@ -190,7 +172,6 @@
     <string name="device_state_memory_section_title">Ses cihazı hafızası</string>
 
     <!-- Active audio output -->
-    <string name="audio_output_active_device">Aktif ses çıkışı</string>
     <string name="audio_output_speaker">Hoparlör</string>
     <string name="audio_output_wired">Kablolu kulaklık</string>
     <string name="audio_output_bluetooth">Bluetooth</string>
@@ -198,12 +179,11 @@
     <string name="audio_output_unknown">Ses cihazı</string>
 
     <!-- Device memory management -->
-    <string name="device_memory_manage">Kayıtlı cihazları yönet</string>
     <string name="device_memory_manage_title">Kayıtlı ses cihazları</string>
     <string name="device_memory_manage_desc">Kullandığınız her ses cihazı için kaydedilen Dolby ayarları. Buradan geri yükleyebilir veya silebilirsiniz.</string>
     <string name="device_memory_empty">Henüz kayıtlı cihaz yok</string>
     <string name="device_memory_empty_desc">Cihaz bazlı hafıza açıkken kulaklık veya hoparlör bağlandığında ayarlar otomatik kaydedilir.</string>
-    <string name="device_memory_disabled_hint">Cihaz bazlı hafıza kapalı. Kaydetmeye başlamak için ana ekrandan etkinleştirin.</string>
+    <string name="device_memory_disabled_hint">Her cihazın ayarlarını kaydetmek için yukarıdaki anahtarı aç.</string>
     <string name="device_memory_current_device">Şu an bağlı</string>
     <string name="device_memory_snapshot_summary">Profil: %1$s · Dolby: %2$s</string>
     <string name="device_memory_restore_now">Ayarları geri yükle</string>
@@ -281,7 +261,6 @@
     <string name="preset_share_generate">Paylaşım kodunu göster</string>
     <string name="preset_share_import">Paylaşım kodu içe aktar</string>
     <string name="preset_share_copy">Kodu kopyala</string>
-    <string name="preset_share_copied">Paylaşım kodu kopyalandı</string>
     <string name="preset_share_import_hint">LDOLBY1:… kodunu buraya yapıştırın</string>
     <string name="preset_share_import_success">Ön ayar paylaşım kodundan içe aktarıldı</string>
     <string name="preset_share_import_failed">Geçersiz paylaşım kodu: %1$s</string>
@@ -289,20 +268,17 @@
 
     <!-- Hybrid profile priority -->
     <string name="profile_priority_title">Profil önceliği</string>
-    <string name="profile_priority_desc">Uygulama profili ve cihaz hafızası birlikte açıkken hangisinin öncelikli olacağını seçin.</string>
     <string name="profile_priority_device">Önce cihaz hafızası</string>
     <string name="profile_priority_app">Önce uygulama profilleri</string>
     <string name="hybrid_both_enabled_info">Her iki özellik de etkin. Cihaz veya uygulama değişimlerinde öncelik belirler.</string>
 
     <!-- Audio tuning / loudness -->
-    <string name="audio_tuning_title">Ses yüksekliği ve çıkış ayarı</string>
     <string name="output_boost_title">Çıkış güçlendirme</string>
     <string name="output_boost_summary">Ekolayzer üzerine uygulanan genel kazanç. Kapatmak için 0 yapın veya devre dışı bırakın. 0 dB altına indirilebilir.</string>
     <string name="output_boost_value">%1$.1f dB</string>
     <string name="virtual_bass_title">Sanal bas</string>
     <string name="virtual_bass_summary">Küçük hoparlörlerde daha derin bas için DAX sanal bas işleme</string>
     <string name="graphic_eq_enable_title">Grafik ekolayzer işleme</string>
-    <string name="graphic_eq_enable_summary">20 bantlı ekolayzer aşamasının ana anahtarı. Kapatınca tüm bant kazançları anında baypas edilir</string>
     <string name="hp_virt_mode_title">Kulaklık sanallaştırıcı modu</string>
     <string name="hp_virt_angle_title">Kulaklık sanallaştırıcı L/R açısı</string>
     <string name="hp_virt_start_band_title">Kulaklık sanallaştırıcı başlangıç bandı</string>
@@ -318,9 +294,6 @@
     <string name="credits_thanks">Bu projeyi mümkün kılan tüm katkıda bulunanlara teşekkürler!</string>
     <string name="credits_view_github">GitHub\'da görüntüle</string>
     <string name="credits_github_repo_name">crdroidandroid/android_hardware_nothing</string>
-    <string name="credits_main_contributors">Ana katkıda bulunanlar</string>
-    <string name="credits_all_contributors">Ve diğer tüm katkıda bulunanlar</string>
-    <string name="credits_github_list">Tam listeyi görmek için GitHub deposuna bakın</string>
     <string name="credits_contributor_myselly">Türkçe yerelleştirme, ses yüksekliği ayarları ve özellik geliştirmeleri</string>
     <string name="close">Kapat</string>
 
@@ -359,14 +332,12 @@
     <string name="focus_mode_integration">Odak / Rahatsız Etmeyin entegrasyonu</string>
     <string name="simple_ui_mode">Basit arayüz modu</string>
     <string name="amoled_theme">AMOLED siyah tema</string>
-    <string name="safe_listening_limit">Güvenli dinleme ses sınırı (%)</string>
     <string name="ui_settings_title">Görünüm</string>
     <string name="bt_rules_title">Bluetooth cihaz profilleri</string>
     <string name="bt_rules_desc">Eşleşen cihaz bağlandığında profili otomatik değiştir</string>
     <string name="bt_rules_add_current">Bağlı cihazı ekle</string>
     <string name="bt_rules_add_paired">Eşleşmiş cihaz ekle</string>
     <string name="bt_rules_pick_device">Bluetooth cihazı seçin</string>
-    <string name="bt_rules_device_label">Cihaz</string>
     <string name="bt_rules_connected_device">Bağlı Bluetooth cihazı</string>
     <string name="bt_rules_empty">Henüz Bluetooth kuralı yok. Bir cihaz eşleştirip + ile kural ekleyin.</string>
     <string name="profile_history_title">Profil geçmişi</string>
@@ -375,7 +346,7 @@
     <string name="calibration_title">Ses kalibrasyonu</string>
     <string name="calibration_desc">Ortamınızı ayarlarken canlı spektrum görünümü</string>
     <string name="calibration_hint">Referans ses çalın ve spektrumu izleyin. EQ için Ekolayzer sekmesini kullanın.</string>
-    <string name="scheduled_profiles_days_label">Günler (boş = her gün)</string>
+    <string name="scheduled_profiles_days_label">Günler (seçim yoksa her gün)</string>
     <string name="scheduled_profiles_days">Günler: %1$s</string>
     <string name="scheduled_profiles_priority">Öncelik: %1$d</string>
     <string name="widget_desc">Hızlı Dolby aç/kapa, profil değiştirme ve uyku zamanlayıcı</string>
@@ -385,7 +356,6 @@
     <string name="widget_sleep_cancel">Uykuyu iptal</string>
     <string name="widget_sleep_remaining">Uyku %1$ddk</string>
     <string name="widget_sleep_duration_setting">Widget uyku süresi</string>
-    <string name="widget_sleep_duration_desc">Ana ekran widget uyku zamanlayıcısının başlatıldığında ne kadar süreceği</string>
     <string name="shortcut_toggle">Dolby\'yi aç/kapat</string>
     <string name="shortcut_equalizer">Ekolayzer</string>
     <string name="shortcut_automation">Otomasyon</string>
@@ -395,20 +365,16 @@
     <string name="power_user_audio_title">Ses motoru</string>
     <string name="power_user_audio_desc">Ses yüksekliği, spatial ve görsel seçenekler. Her özellik kapatılabilir.</string>
     <string name="eq_limits_section">EQ aralığı</string>
-    <string name="extended_eq_enabled">Genişletilmiş EQ aralığı</string>
-    <string name="eq_range_label">Maksimum EQ kazancı</string>
     <string name="eq_range_standard">Standart (±15 dB)</string>
     <string name="eq_range_extended">Genişletilmiş (±24 dB)</string>
     <string name="eq_range_extreme">Ekstrem (±30 dB)</string>
     <string name="output_boost_section">Çıkış güçlendirme</string>
     <string name="extended_output_boost_enabled">Genişletilmiş çıkış boost (+%15 dB\'ye kadar)</string>
     <string name="output_boost_max_label">Maks. çıkış boost: %1$.1f dB</string>
-    <string name="processing_section">İşleme</string>
     <string name="headroom_warning_enabled">Headroom uyarıları</string>
     <string name="high_pass_enabled">Yüksek geçiren filtre</string>
-    <string name="high_pass_hz_label">%1$d Hz altını kes</string>
-    <string name="loudness_presets_section">Ses yüksekliği presetleri</string>
-    <string name="loudness_presets_enabled">Ses presetlerini göster</string>
+    <string name="loudness_presets_section">Ses yüksekliği ön ayarları</string>
+    <string name="loudness_presets_enabled">Ses ön ayarlarını göster</string>
     <string name="loudness_flat">Düz</string>
     <string name="loudness_punch">Punch</string>
     <string name="loudness_warm">Warm</string>
@@ -425,15 +391,13 @@
     <string name="headroom_output_boost">Çıkış boost</string>
     <string name="headroom_remaining">Kalan</string>
     <string name="headroom_over_limit">Toplam gain güvenli headroom\'u aşıyor — distorsiyon olabilir</string>
-    <string name="loudness_stack_title">Ses yığını</string>
     <string name="exact_alarm_required">Kesin alarm izni gerekli</string>
     <string name="exact_alarm_required_desc">Zamanlanmış profillerin güvenilir çalışması için kesin alarm izni gerekir.</string>
     <string name="exact_alarm_open_settings">Kesin alarmlara izin ver</string>
-    <string name="hub_tools_title">Araçlar</string>
-    <string name="hub_tools_desc">Presetler, zamanlama, otomasyon ve geçmiş</string>
+    <string name="hub_tools_desc">Ön ayarlar, zamanlama, otomasyon ve geçmiş</string>
     <string name="media_package_overrides_title">Uygulama paketi geçersiz kılmaları</string>
     <string name="media_package_add">Geçersiz kılma ekle</string>
-    <string name="media_package_hint">Paket adı (örn. com.spotify.music)</string>
+    <string name="media_package_hint">Uygulama ara veya paket adı yaz</string>
     <string name="bt_rules_pick_profile">Bu cihaz için profil seçin</string>
     <string name="eq_share_code">Paylaşım kodu</string>
     <string name="eq_share_copied">Paylaşım kodu kopyalandı</string>
@@ -445,7 +409,63 @@
     <string name="a11y_switch_on">Açık</string>
     <string name="a11y_switch_off">Kapalı</string>
     <string name="a11y_delete">Sil</string>
-    <string name="a11y_add">Ekle</string>
     <string name="a11y_clear_history">Geçmişi temizle</string>
 
+    <!-- Interface -->
+    <string name="action_reset">Sıfırla</string>
+    <string name="refresh">Yenile</string>
+    <string name="clear">Temizle</string>
+    <string name="duration">Süre</string>
+    <string name="every_day">Her gün</string>
+    <string name="more_options">Diğer seçenekler</string>
+    <string name="nav_sound">Ses</string>
+    <string name="nav_tools">Araçlar</string>
+    <string name="nav_collapse">Menüyü daralt</string>
+    <string name="nav_expand">Menüyü genişlet</string>
+    <string name="home_off_title">Dolby kapalı</string>
+    <string name="sound_active">Açık efektler</string>
+    <string name="sound_none_active">Ek efekt açık değil</string>
+    <string name="sound_tone_section">Ton</string>
+    <string name="sound_space_section">Sahne</string>
+    <string name="sound_level_section">Seviye</string>
+    <string name="reset_profile_title">Bu profil sıfırlansın mı?</string>
+    <string name="reset_profile_message">%1$s profilinin tüm ses ayarları bu cihaz için yapılmış ayara döner.</string>
+    <string name="high_pass_summary">Küçük hoparlörlerin çalamadığı en kalın sesleri keser</string>
+    <string name="high_pass_frequency">Şunun altını kes</string>
+    <string name="eq_processing_summary">Eğrini değiştirmeden açar veya kapatır</string>
+    <string name="eq_band_count">%1$d bant</string>
+    <string name="eq_hint_curve">Sesi şekillendirmek için eğriyi sürükle</string>
+    <string name="eq_hint_sliders">Bir bandı değiştirmek için sürgüyü oynat</string>
+    <string name="eq_mismatch">Bu ön ayar %1$s için yapılmış</string>
+    <string name="app_profiles_section_assigned">Profili olanlar</string>
+    <string name="app_profiles_section_all">Tüm uygulamalar</string>
+    <string name="app_profiles_show_toasts_desc">Profil değişince kısa bir mesaj gösterir</string>
+    <string name="tool_app_profiles_desc">Her uygulama için ayrı bir profil</string>
+    <string name="tool_import_export_desc">Her şeyi yedekle veya tek bir ön ayarı paylaş</string>
+    <string name="auto_disable_on_call_desc">Görüşme sırasında Dolby\'yi kapatır</string>
+    <string name="battery_saver_mode_desc">Pil tasarrufu açıkken sanallaştırıcıları duraklatır</string>
+    <string name="focus_mode_integration_desc">Rahatsız Etme açıkken başka bir profil kullanır</string>
+    <string name="simple_ui_mode_desc">Ses sayfasını ve ayrıntılı ayarlarını gizler</string>
+    <string name="amoled_theme_desc">Koyu temada tam siyah kullanır</string>
+    <string name="safe_volume_title">Ses sınırı</string>
+    <string name="safe_volume_desc">Medya sesini seçtiğin sınırın altında tutar</string>
+    <string name="safe_volume_max">En yüksek ses</string>
+    <string name="bt_rules_none">Henüz Bluetooth profili yok</string>
+    <string name="bt_rules_delete_title">Bu kural silinsin mi?</string>
+    <string name="bt_rules_delete_message">%1$s artık profili değiştirmeyecek.</string>
+    <string name="custom_presets_applied">Uygulandı</string>
+    <string name="preset_copied">Ön ayar kopyalandı</string>
+    <string name="presets_imported">%2$d ön ayarın %1$d tanesi içe aktarıldı</string>
+    <string name="profile_history_clear_message">Profil değişikliklerinin listesi silinecek.</string>
+    <string name="schedule_start">Başlangıç</string>
+    <string name="schedule_end">Bitiş</string>
+    <string name="schedule_priority">Öncelik</string>
+    <plurals name="tool_rules">
+        <item quantity="one">%1$d kural</item>
+        <item quantity="other">%1$d kural</item>
+    </plurals>
+    <plurals name="tool_saved">
+        <item quantity="one">%1$d kayıt</item>
+        <item quantity="other">%1$d kayıt</item>
+    </plurals>
 </resources>
